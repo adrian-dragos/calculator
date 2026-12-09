@@ -83,6 +83,32 @@ public sealed class AlgebraCalculatorTest
         Assert.AreEqual(expectedResult, actualResult);
     }
 
+    [TestMethod]
+    [DataRow("2+1*5", 7.0f)]
+    [DataRow("10-2*3", 4.0f)]
+    [DataRow("2+3*4-5", 9.0f)]
+    [DataRow("20/5+3", 7.0f)]
+    [DataRow("20-12/4", 17.0f)]
+    [DataRow("2*3+4*5", 26.0f)]
+    [DataRow("24/4*2", 12.0f)]
+    [DataRow("24/4/2", 3.0f)]
+    [DataRow("10-2+3", 11.0f)]
+    [DataRow("20/5*2+3", 11.0f)]
+    [DataRow("2+3*4/2-1", 7.0f)]
+    [DataRow("100-5*6+20/4", 75.0f)]
+    [DataRow("8*3/4+5*2", 16.0f)]
+    [DataRow("50/2-3*4+6", 19.0f)]
+    [DataRow("4*5+18/3-7*2", 12.0f)]
+    public void AlgebraCalculatorSimpleOrderOfOperationsTests(string input, float expectedResult)
+    {
+        // Arrange
+
+        // Act
+        float actualResult = AlgebraCalculator.Calculate(input);
+
+        // Assert
+        Assert.AreEqual(expectedResult, actualResult);
+    }
 
     [TestMethod]
     [DataRow("5*(1+5)", 15.0f)]
@@ -101,7 +127,6 @@ public sealed class AlgebraCalculatorTest
         Assert.AreEqual(expectedResult, actualResult);
     }
 
-
     [TestMethod]
     [DataRow("2*(1+5*(1+2))", 32.0f)]
     [DataRow("5*(1+4)+3*(4-4)", 15.0f)]
@@ -116,4 +141,6 @@ public sealed class AlgebraCalculatorTest
         // Assert
         Assert.AreEqual(expectedResult, actualResult);
     }
+
+
 }
