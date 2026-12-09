@@ -4,7 +4,7 @@
 
 //InputWriter reader = new();
 //string input = reader.Write();
-string input = AlgebraCalculator.input;
+string input = AlgebraCalculator.TestInput;
 
 
 Console.WriteLine();
