@@ -8,4 +8,12 @@ string input = AlgebraCalculator.input;
 
 
 Console.WriteLine();
-Console.WriteLine($"You entered: {AlgebraCalculator.Calculate(input, true)}");
+try
+{
+    double result = AlgebraCalculator.Calculate(input, true);
+    Console.WriteLine($"Result: {result}");
+}
+catch (Exception e)
+{
+    Console.WriteLine($"Result: Error");
+}
