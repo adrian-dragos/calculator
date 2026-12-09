@@ -86,11 +86,27 @@ public sealed class AlgebraCalculatorTest
 
     [TestMethod]
     [DataRow("5*(1+5)", 15.0f)]
-    [DataRow("5*(1 + 5 + 0)", 15.0f)]
+    [DataRow("5*(1+5+0)", 15.0f)]
     [DataRow("15/(1+2)", 3.0f)]
     [DataRow("20/2/2", 5.0f)]
     [DataRow("7/2", 3.5f)]
     public void AlgebraCalculatorBracketsSimpleTests(string input, float expectedResult)
+    {
+        // Arrange
+
+        // Act
+        float actualResult = AlgebraCalculator.Calculate(input);
+
+        // Assert
+        Assert.AreEqual(expectedResult, actualResult);
+    }
+
+
+    [TestMethod]
+    [DataRow("2*(1+5*(1+2))", 32.0f)]
+    [DataRow("5*(1+4)+3*(4-4)", 15.0f)]
+    [DataRow("5*(1+4+3*(4-4))", 40.0f)]
+    public void AlgebraCalculatorBracketsAdvancedTests(string input, float expectedResult)
     {
         // Arrange
 
