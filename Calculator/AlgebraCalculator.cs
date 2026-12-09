@@ -13,12 +13,12 @@ internal static class AlgebraCalculator
             return 0;
         }
 
-        double result = M1(input);
+        double result = Perform(input);
 
         return result;
     }
 
-    private static double M1(string input)
+    private static double Perform(string input)
     {
         // solve brackets
         for (int i = 0; i < input.Length; i++)
@@ -30,7 +30,7 @@ internal static class AlgebraCalculator
                     if (input[j] == '(')
                     {
                         string temp = input[(j + 1)..i];
-                        double result = M1(temp);
+                        double result = Perform(temp);
 
                         string newInput = string.Empty;
                         if (j > 0)
@@ -50,7 +50,7 @@ internal static class AlgebraCalculator
                             return double.Parse(newInput);
                         }
 
-                        return M1(newInput);
+                        return Perform(newInput);
 
                     }
                 }
@@ -78,8 +78,12 @@ internal static class AlgebraCalculator
 
                 double opperand1 = double.Parse(input[j..i]);
 
-                int k;
-                for (k = i + 1; k < input.Length && (char.IsDigit(input[k]) || input[k] == '-'); k++) { }
+                int k = i + 1;
+                if (input[k] == '-')
+                {
+                    k++;
+                }
+                for (; k < input.Length && char.IsDigit(input[k]); k++) { }
                 k--;
 
                 double opperand2 = double.Parse(input[(i + 1)..(k + 1)]);
@@ -113,7 +117,7 @@ internal static class AlgebraCalculator
                     return double.Parse(newInput);
                 }
 
-                return M1(newInput);
+                return Perform(newInput);
             }
         }
 
@@ -134,8 +138,12 @@ internal static class AlgebraCalculator
 
                 double opperand1 = double.Parse(input[j..i]);
 
-                int k;
-                for (k = i + 1; k < input.Length && (char.IsDigit(input[k])); k++) { }
+                int k = i + 1;
+                if (input[i] == '-' || input[i] == '+')
+                {
+                    k++;
+                }
+                for (; k < input.Length && char.IsDigit(input[k]); k++) { }
                 k--;
 
                 double opperand2 = double.Parse(input[(i + 1)..(k + 1)]);
@@ -169,7 +177,7 @@ internal static class AlgebraCalculator
                     return double.Parse(newInput);
                 }
 
-                return M1(newInput);
+                return Perform(newInput);
             }
         }
 
