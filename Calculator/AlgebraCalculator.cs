@@ -68,7 +68,12 @@ internal static class AlgebraCalculator
                 }
 
                 int j;
-                for (j = i - 1; j >= 0 && (char.IsDigit(input[j]) || input[j] == '-'); j--) { }
+                for (j = i - 1; j >= 0 && char.IsDigit(input[j]); j--) { }
+
+                if (j == 0 && input[j] == '-')
+                {
+                    j--;
+                }
                 j++;
 
                 double opperand1 = double.Parse(input[j..i]);
