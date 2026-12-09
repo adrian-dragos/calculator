@@ -142,5 +142,32 @@ public sealed class AlgebraCalculatorTest
         Assert.AreEqual(expectedResult, actualResult);
     }
 
+    [TestMethod]
+    [DataRow("5*-2", -10.0f)]
+    [DataRow("5*5(-3)", -75.0f)]
+    [DataRow("2+3-(98-10)*2", -171)]
+    public void AlgebraCalculatorSpecialTests(string input, float expectedResult)
+    {
+        // Arrange
 
+        // Act
+        float actualResult = AlgebraCalculator.Calculate(input);
+
+        // Assert
+        Assert.AreEqual(expectedResult, actualResult);
+    }
+
+    [TestMethod]
+    [DataRow("10/0")]
+    [DataRow("5+10/0")]
+    [DataRow("10/0+5")]
+    [DataRow("10/(0)")]
+    public void DevideByZeroTest(string input)
+    {
+        // Arrange
+
+        // Act & Assert
+        Assert.Throws<DivideByZeroException>(
+            () => AlgebraCalculator.Calculate(input));
+    }
 }
