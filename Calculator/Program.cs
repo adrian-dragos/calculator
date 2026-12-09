@@ -13,7 +13,7 @@ try
     double result = AlgebraCalculator.Calculate(input, true);
     Console.WriteLine($"Result: {result}");
 }
-catch (Exception e)
+catch (Exception)
 {
     Console.WriteLine($"Result: Error");
 }
