@@ -111,12 +111,12 @@ public sealed class AlgebraCalculatorTest
     }
 
     [TestMethod]
-    [DataRow("5*(1+5)", 15.0f)]
-    [DataRow("5*(1+5+0)", 15.0f)]
-    [DataRow("15/(1+2)", 3.0f)]
-    [DataRow("20/2/2", 5.0f)]
-    [DataRow("7/2", 3.5f)]
-    public void AlgebraCalculatorBracketsSimpleTests(string input, float expectedResult)
+    [DataRow("5*(1+5)", 30.0f)]
+    [DataRow("5*(1+5+0)", 30.0f)]
+    [DataRow("15/(1+2)", 5.0f)]
+    [DataRow("20/(2/2)", 20.0f)]
+    [DataRow("7/(1*2)", 3.5f)]
+    public void AlgebraCalculatorRoundBracketsSimpleTests(string input, float expectedResult)
     {
         // Arrange
 
@@ -131,7 +131,7 @@ public sealed class AlgebraCalculatorTest
     [DataRow("2*(1+5*(1+2))", 32.0f)]
     [DataRow("5*(1+4)+3*(4-4)", 15.0f)]
     [DataRow("5*(1+4+3*(4-4))", 40.0f)]
-    public void AlgebraCalculatorBracketsAdvancedTests(string input, float expectedResult)
+    public void AlgebraCalculatorRoundBracketsAdvancedTests(string input, float expectedResult)
     {
         // Arrange
 
