@@ -158,16 +158,26 @@ public sealed class AlgebraCalculatorTest
     }
 
     [TestMethod]
-    [DataRow("10/0", double.PositiveInfinity)]
-    [DataRow("5+10/0", double.PositiveInfinity)]
-    [DataRow("10/0+5", double.PositiveInfinity)]
-    [DataRow("10/(0)", double.PositiveInfinity)]
-    public void DivideByZeroTest(string input, double expected)
+    [DataRow("5+10/0")]
+    [DataRow("10/0+5")]
+    public void DevideByZeroExceptionTest(string input)
+    {
+        // Arrange
+
+        // Act & Assert
+        Assert.Throws<InvalidOperationException>(
+            () => AlgebraCalculator.Calculate(input));
+    }
+
+    [TestMethod]
+    [DataRow("10/0")]
+    [DataRow("10/(0)")]
+    public void DevideByZeroInfinityTest(string input)
     {
         // Act
         double result = AlgebraCalculator.Calculate(input);
 
         // Assert
-        Assert.AreEqual(expected, result);
+        Assert.AreEqual(double.PositiveInfinity, result);
     }
 }

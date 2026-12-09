@@ -1,5 +1,4 @@
-﻿using Calculator.Exceptions;
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 
 namespace Calculator;
 
@@ -62,7 +61,7 @@ internal static class AlgebraCalculator
                 for (j = i - 1; j >= 0 && char.IsDigit(input[j]); j--) { }
                 j++;
 
-                double oppereand1 = double.Parse(input[j..i]);
+                double opperand1 = double.Parse(input[j..i]);
 
                 int k;
                 for (k = i + 1; k < input.Length && char.IsDigit(input[k]); k++) { }
@@ -70,7 +69,7 @@ internal static class AlgebraCalculator
 
                 double opperand2 = double.Parse(input[(i + 1)..(k + 1)]);
 
-                if (oppereand1 == double.PositiveInfinity || oppereand1 == double.PositiveInfinity)
+                if (opperand1 == double.PositiveInfinity || opperand2 == double.PositiveInfinity || opperand1 == double.NegativeInfinity || opperand2 == double.NegativeInfinity)
                 {
                     throw new InvalidOperationException();
                 }
@@ -78,11 +77,11 @@ internal static class AlgebraCalculator
                 double operationResult = 0;
                 if (input[i] == '*')
                 {
-                    operationResult = oppereand1 * opperand2;
+                    operationResult = opperand1 * opperand2;
                 }
                 else
                 {
-                    operationResult = oppereand1 / opperand2;
+                    operationResult = opperand1 / opperand2;
                 }
 
                 string newInput = string.Empty;
@@ -117,7 +116,7 @@ internal static class AlgebraCalculator
                 for (j = i - 1; j >= 0 && char.IsDigit(input[j]); j--) { }
                 j++;
 
-                double oppereand1 = double.Parse(input[(j)..i]);
+                double opperand1 = double.Parse(input[(j)..i]);
 
                 int k;
                 for (k = i + 1; k < input.Length && char.IsDigit(input[k]); k++) { }
@@ -125,7 +124,7 @@ internal static class AlgebraCalculator
 
                 double opperand2 = double.Parse(input[(i + 1)..(k + 1)]);
 
-                if (oppereand1 == double.PositiveInfinity || oppereand1 == double.PositiveInfinity)
+                if (opperand1 == double.PositiveInfinity || opperand2 == double.PositiveInfinity || opperand1 == double.NegativeInfinity || opperand2 == double.NegativeInfinity)
                 {
                     throw new InvalidOperationException();
                 }
@@ -133,11 +132,11 @@ internal static class AlgebraCalculator
                 double operationResult = 0;
                 if (input[i] == '+')
                 {
-                    operationResult = oppereand1 + opperand2;
+                    operationResult = opperand1 + opperand2;
                 }
                 else
                 {
-                    operationResult = oppereand1 - opperand2;
+                    operationResult = opperand1 - opperand2;
                 }
 
                 string newInput = string.Empty;
@@ -169,5 +168,18 @@ internal static class AlgebraCalculator
     }
 
     private static bool IsNumber(string newInput)
-        => Regex.IsMatch(newInput, @"^\d+(\.\d+)?$");
+    {
+        bool hasDecimalStructure = Regex.IsMatch(newInput, @"^\d+(\.\d+)?$");
+        if (hasDecimalStructure)
+        {
+            return true;
+        }
+
+        if (double.TryParse(newInput, out double d))
+        {
+            return d == double.PositiveInfinity || d == double.NegativeInfinity;
+        }
+
+        return false;
+    }
 }
