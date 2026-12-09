@@ -4,7 +4,9 @@ using System.Text;
 
 internal class InputWriter
 {
-    private readonly Stack<char> roundBrakets = new();
+    private static string AllowedOperations = "+-/*";
+    private readonly Stack<char> RoundBrakets = new();
+    private (short prev, short curr) State = (0, 0);
 
     public string Write()
     {
@@ -19,25 +21,27 @@ internal class InputWriter
                 break;
             }
 
-            if (key.Key == ConsoleKey.Backspace)
-            {
-                PerformBackspace(input);
-                continue;
-            }
+            //if (key.Key == ConsoleKey.Backspace)
+            //{
+            //    PerformBackspace(input);
+            //    continue;
+            //}
 
             WriteIfAllowed(input, key.KeyChar);
         }
 
         string result = input.ToString();
+        
         return result;
     }
 
-    private static void PerformBackspace(StringBuilder input)
+    private void PerformBackspace(StringBuilder input)
     {
         if (input.Length <= 0)
         {
             return;
         }
+
 
         input.Length--;
         Console.Write("\b \b");
@@ -45,27 +49,89 @@ internal class InputWriter
 
     private void WriteIfAllowed(StringBuilder input, char c)
     {
-        if (c.Equals('('))
+        if (State.curr == 0)
         {
-            roundBrakets.Push('(');
-            input.Append(c);
-            Console.Write(c);
+            if (char.IsDigit(c))
+            {
+                State = (State.curr, 1);
+            }
+            else if (c == '(')
+            {
+                State = (State.curr, 4);
+                RoundBrakets.Push('(');
+            }
+            else if (c == '-')
+            {
+                State = (State.curr, 1);
+            }
+
+            if (State.curr != 0)
+            {
+                input.Append(c);
+                Console.Write(c);
+            }
+
             return;
         }
 
-        if (c.Equals(')') && roundBrakets.Count > 0)
+        if (State.curr == 1)
         {
-            roundBrakets.Pop();
-            input.Append(c);
-            Console.Write(c);
+            if (char.IsDigit(c))
+            {
+                input.Append(c);
+                Console.Write(c);
+            }
+            else if (AllowedOperations.Contains(c))
+            {
+                input.Append(c);
+                Console.Write(c);
+            }
+            else if (c == ')' && RoundBrakets.TryPop(out char r))
+            {
+                State = (State.curr, 2);
+
+                input.Append(c);
+                Console.Write(c);
+            }
+            else if (c == '(')
+            {
+                input.Append('*');
+                Console.Write('*');
+                RoundBrakets.Push('(');
+
+                input.Append(c);
+                Console.Write(c);
+            }
+
             return;
         }
 
-
-        if (char.IsDigit(c) || "+-*/()".Contains(c))
+        if (State.curr == 2)
         {
-            input.Append(c);
-            Console.Write(c);
+            if (c == '(')
+            {
+                input.Append(c);
+                RoundBrakets.Push('(');
+                Console.Write(c);
+            }
+            else if (AllowedOperations.Contains(c))
+            {
+                State = (State.curr, 1);
+
+                input.Append(c);
+                Console.Write(c);
+            }
+            else if (char.IsDigit(c))
+            {
+                State = (State.curr, 1);
+
+                input.Append('*');
+                Console.Write('*');
+
+                input.Append(c);
+                Console.Write(c);
+            }
         }
+
     }
 }
