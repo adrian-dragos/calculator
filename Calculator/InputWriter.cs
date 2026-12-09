@@ -21,12 +21,6 @@ internal class InputWriter
                 break;
             }
 
-            //if (key.Key == ConsoleKey.Backspace)
-            //{
-            //    PerformBackspace(input);
-            //    continue;
-            //}
-
             WriteIfAllowed(input, key.KeyChar);
         }
 
