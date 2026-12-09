@@ -52,9 +52,17 @@ public sealed class AlgebraCalculatorTest
 
     [TestMethod]
     [DataRow("2*3", 6.0)]
-    [DataRow("2*3*4", 24.0)]
+    [DataRow("200*3*4", 2400.0)]
     [DataRow("5*5*2", 50.0)]
-    [DataRow("1*5*5*2", 50.0)]
+    [DataRow("1*5*500*2", 5000.0)]
+    [DataRow("200*344", 68800.0)]
+    [DataRow("(-2)*3", -6.0)]
+    [DataRow("20*(-3)", -60.0)]
+    [DataRow("(-20)*3", -60.0)]
+    [DataRow("(-20)*(-3)", 60.0)]
+    [DataRow("(-2)*(-3)", 6.0)]
+    [DataRow("(-2)*3*4", -24.0)]
+    [DataRow("(-1)*5*(-5)*2*(-1)*(-1)", 50.0)]
     public void AlgebraCalculatorMultiplicationSimpleTest(string input, double expectedResult)
     {
         // Arrange

@@ -37,7 +37,13 @@ internal static class AlgebraCalculator
                         {
                             newInput = input[0..j];
                         }
+
                         newInput += result;
+
+                        if (i + 1 < input.Length)
+                        {
+                            newInput += input[(i + 1)..];
+                        }
 
                         if (IsNumber(newInput))
                         {
@@ -62,13 +68,13 @@ internal static class AlgebraCalculator
                 }
 
                 int j;
-                for (j = i - 1; j >= 0 && char.IsDigit(input[j]); j--) { }
+                for (j = i - 1; j >= 0 && (char.IsDigit(input[j]) || input[j] == '-'); j--) { }
                 j++;
 
                 double opperand1 = double.Parse(input[j..i]);
 
                 int k;
-                for (k = i + 1; k < input.Length && char.IsDigit(input[k]); k++) { }
+                for (k = i + 1; k < input.Length && (char.IsDigit(input[k]) || input[k] == '-'); k++) { }
                 k--;
 
                 double opperand2 = double.Parse(input[(i + 1)..(k + 1)]);
@@ -118,7 +124,7 @@ internal static class AlgebraCalculator
 
                 int j;
                 for (j = i - 1; j >= 0 && (char.IsDigit(input[j]) || input[j] == '-'); j--) { }
-                
+
                 j++;
 
                 double opperand1 = double.Parse(input[j..i]);
@@ -162,7 +168,10 @@ internal static class AlgebraCalculator
             }
         }
 
-
+        if (double.TryParse(input, out double number))
+        {
+            return number;
+        }
 
         return 0;
     }
