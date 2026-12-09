@@ -1,6 +1,5 @@
 ﻿using Calculator;
 
-
 //Console.Write("Enter calculation: ");
 
 //InputWriter reader = new();

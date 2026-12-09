@@ -12,7 +12,7 @@ public sealed class AlgebraCalculatorTest
         string input = "";
 
         // Act
-        float result = AlgebraCalculator.Calculate(input);
+        double result = AlgebraCalculator.Calculate(input);
 
         // Assert
         Assert.AreEqual(0, result);
@@ -23,12 +23,12 @@ public sealed class AlgebraCalculatorTest
     [DataRow("1+1", 2)]
     [DataRow("1+5+9", 15)]
     [DataRow("1+5+5+1+1", 13)]
-    public void AlebraCalcualtorAdditionSimpleTest(string input, float expectedResult)
+    public void AlebraCalcualtorAdditionSimpleTest(string input, double expectedResult)
     {
         // Arrange
 
         // Act
-        float actualResult = AlgebraCalculator.Calculate(input);
+        double actualResult = AlgebraCalculator.Calculate(input);
 
         // Assert
         Assert.AreEqual(expectedResult, actualResult);
@@ -39,12 +39,12 @@ public sealed class AlgebraCalculatorTest
     [DataRow("9-5-1", 3)]
     [DataRow("10-2-3", 5)]
     [DataRow("20-5-5-5", 5)]
-    public void AlgebraCalculatorSubtractionSimpleTest(string input, float expectedResult)
+    public void AlgebraCalculatorSubtractionSimpleTest(string input, double expectedResult)
     {
         // Arrange
 
         // Act
-        float actualResult = AlgebraCalculator.Calculate(input);
+        double actualResult = AlgebraCalculator.Calculate(input);
 
         // Assert
         Assert.AreEqual(expectedResult, actualResult);
@@ -55,12 +55,12 @@ public sealed class AlgebraCalculatorTest
     [DataRow("2*3*4", 24)]
     [DataRow("5*5*2", 50)]
     [DataRow("1*5*5*2", 50)]
-    public void AlgebraCalculatorMultiplicationSimpleTest(string input, float expectedResult)
+    public void AlgebraCalculatorMultiplicationSimpleTest(string input, double expectedResult)
     {
         // Arrange
 
         // Act
-        float actualResult = AlgebraCalculator.Calculate(input);
+        double actualResult = AlgebraCalculator.Calculate(input);
 
         // Assert
         Assert.AreEqual(expectedResult, actualResult);
@@ -72,12 +72,12 @@ public sealed class AlgebraCalculatorTest
     [DataRow("15/3", 5.0f)]
     [DataRow("20/2/2", 5.0f)]
     [DataRow("7/2", 3.5f)]
-    public void AlgebraCalculatorDivisionSimpleTest(string input, float expectedResult)
+    public void AlgebraCalculatorDivisionSimpleTest(string input, double expectedResult)
     {
         // Arrange
 
         // Act
-        float actualResult = AlgebraCalculator.Calculate(input);
+        double actualResult = AlgebraCalculator.Calculate(input);
 
         // Assert
         Assert.AreEqual(expectedResult, actualResult);
@@ -99,12 +99,12 @@ public sealed class AlgebraCalculatorTest
     [DataRow("8*3/4+5*2", 16.0f)]
     [DataRow("50/2-3*4+6", 19.0f)]
     [DataRow("4*5+18/3-7*2", 12.0f)]
-    public void AlgebraCalculatorSimpleOrderOfOperationsTests(string input, float expectedResult)
+    public void AlgebraCalculatorSimpleOrderOfOperationsTests(string input, double expectedResult)
     {
         // Arrange
 
         // Act
-        float actualResult = AlgebraCalculator.Calculate(input);
+        double actualResult = AlgebraCalculator.Calculate(input);
 
         // Assert
         Assert.AreEqual(expectedResult, actualResult);
@@ -116,12 +116,12 @@ public sealed class AlgebraCalculatorTest
     [DataRow("15/(1+2)", 5.0f)]
     [DataRow("20/(2/2)", 20.0f)]
     [DataRow("7/(1*2)", 3.5f)]
-    public void AlgebraCalculatorRoundBracketsSimpleTests(string input, float expectedResult)
+    public void AlgebraCalculatorRoundBracketsSimpleTests(string input, double expectedResult)
     {
         // Arrange
 
         // Act
-        float actualResult = AlgebraCalculator.Calculate(input);
+        double actualResult = AlgebraCalculator.Calculate(input);
 
         // Assert
         Assert.AreEqual(expectedResult, actualResult);
@@ -131,12 +131,12 @@ public sealed class AlgebraCalculatorTest
     [DataRow("2*(1+5*(1+2))", 32.0f)]
     [DataRow("5*(1+4)+3*(4-4)", 15.0f)]
     [DataRow("5*(1+4+3*(4-4))", 40.0f)]
-    public void AlgebraCalculatorRoundBracketsAdvancedTests(string input, float expectedResult)
+    public void AlgebraCalculatorRoundBracketsAdvancedTests(string input, double expectedResult)
     {
         // Arrange
 
         // Act
-        float actualResult = AlgebraCalculator.Calculate(input);
+        double actualResult = AlgebraCalculator.Calculate(input);
 
         // Assert
         Assert.AreEqual(expectedResult, actualResult);
@@ -146,28 +146,28 @@ public sealed class AlgebraCalculatorTest
     [DataRow("5*-2", -10.0f)]
     [DataRow("5*5(-3)", -75.0f)]
     [DataRow("2+3-(98-10)*2", -171)]
-    public void AlgebraCalculatorSpecialTests(string input, float expectedResult)
+    public void AlgebraCalculatorSpecialTests(string input, double expectedResult)
     {
         // Arrange
 
         // Act
-        float actualResult = AlgebraCalculator.Calculate(input);
+        double actualResult = AlgebraCalculator.Calculate(input);
 
         // Assert
         Assert.AreEqual(expectedResult, actualResult);
     }
 
     [TestMethod]
-    [DataRow("10/0")]
-    [DataRow("5+10/0")]
-    [DataRow("10/0+5")]
-    [DataRow("10/(0)")]
-    public void DevideByZeroTest(string input)
+    [DataRow("10/0", double.PositiveInfinity)]
+    [DataRow("5+10/0", double.PositiveInfinity)]
+    [DataRow("10/0+5", double.PositiveInfinity)]
+    [DataRow("10/(0)", double.PositiveInfinity)]
+    public void DivideByZeroTest(string input, double expected)
     {
-        // Arrange
+        // Act
+        double result = AlgebraCalculator.Calculate(input);
 
-        // Act & Assert
-        Assert.Throws<DivideByZeroException>(
-            () => AlgebraCalculator.Calculate(input));
+        // Assert
+        Assert.AreEqual(expected, result);
     }
 }
