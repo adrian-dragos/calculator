@@ -23,6 +23,7 @@ public sealed class AlgebraCalculatorTest
     [DataRow("1+1", 2.0)]
     [DataRow("1+50+9", 60.0)]
     [DataRow("1+5+5+1+1", 13.0)]
+    [DataRow("-100+5+5+1+1", -88.0)]
     public void AlebraCalcualtorAdditionSimpleTest(string input, double expectedResult)
     {
         // Arrange
