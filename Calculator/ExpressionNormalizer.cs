@@ -18,9 +18,6 @@ internal static class ExpressionNormalizer
         return result;
     }
 
-    private static string RemoveIfExpressionEndsInOperation(string expression)
-        => expression.TrimEnd('+', '-', '/', '*');
-
     private static string NormalizeImplicitMultiplication(string expression)
     {
         StringBuilder sb = new();
@@ -39,6 +36,8 @@ internal static class ExpressionNormalizer
         string result = sb.ToString();
         return result;
     }
+    private static string RemoveIfExpressionEndsInOperation(string expression)
+    => expression.TrimEnd('+', '-', '/', '*');
 
     private static bool IsImplicitMultiplication(char firstChar, char secondChar) 
         => IsDigitFollowedByOpenedRoundBracket(firstChar, secondChar) 
