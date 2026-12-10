@@ -85,34 +85,35 @@ internal static class AlgebraCalculator
             {
                 j--;
             }
-            j++;
 
-            double leftOperand = double.Parse(expresssion[j..operationIndex]);
+            int leftOperandStartIndex = j + 1;
 
-            int k = operationIndex + 1;
-            if (expresssion[k] == '-')
+            double leftOperand = double.Parse(expresssion[leftOperandStartIndex..operationIndex]);
+
+            j = operationIndex + 1;
+            if (expresssion[j] == '-')
             {
-                k++;
+                j++;
             }
-            for (; k < expresssion.Length && (char.IsDigit(expresssion[k]) || expresssion[k] == '.'); k++) { }
-            k--;
+            for (; j < expresssion.Length && (char.IsDigit(expresssion[j]) || expresssion[j] == '.'); j++) { }
+            int rigthOperandIndexEnd = j - 1;
 
-            double rightOperand = double.Parse(expresssion[(operationIndex + 1)..(k + 1)]);
+            double rightOperand = double.Parse(expresssion[(operationIndex + 1)..(rigthOperandIndexEnd + 1)]);
 
 
             string expressionAfterOpperation = string.Empty;
 
             if (j > 0)
             {
-                expressionAfterOpperation += expresssion[0..j];
+                expressionAfterOpperation += expresssion[0..leftOperandStartIndex];
             }
 
             double operationResult = PerformOperation(operation, leftOperand, rightOperand);
             expressionAfterOpperation += operationResult;
 
-            if (k < expresssion.Length - 1)
+            if (rigthOperandIndexEnd < expresssion.Length - 1)
             {
-                expressionAfterOpperation += expresssion[(k + 1)..expresssion.Length];
+                expressionAfterOpperation += expresssion[(rigthOperandIndexEnd + 1)..expresssion.Length];
             }
 
             if (IsNumber(expressionAfterOpperation))
@@ -137,35 +138,34 @@ internal static class AlgebraCalculator
 
             int j;
             for (j = operationIndex - 1; j >= 0 && (char.IsDigit(expresssion[j]) || expresssion[j] == '-' || expresssion[j] == '.'); j--) { }
+            int leftOperandStartIndex = j + 1;
 
-            j++;
+            double leftOperand = double.Parse(expresssion[leftOperandStartIndex..operationIndex]);
 
-            double leftOperand = double.Parse(expresssion[j..operationIndex]);
-
-            int k = operationIndex + 1;
+            j = operationIndex + 1;
             if (operation == '-' || operation == '+')
             {
-                k++;
+                j++;
             }
-            for (; k < expresssion.Length && (char.IsDigit(expresssion[k]) || expresssion[k] == '.'); k++) { }
-            k--;
+            for (; j < expresssion.Length && (char.IsDigit(expresssion[j]) || expresssion[j] == '.'); j++) { }
+            int rightOperandEndIndex = j - 1;
 
-            double rightOperand = double.Parse(expresssion[(operationIndex + 1)..(k + 1)]);
+            double rightOperand = double.Parse(expresssion[(operationIndex + 1)..(rightOperandEndIndex + 1)]);
 
 
             string expresionAfterOperation = string.Empty;
 
-            if (j > 0)
+            if (leftOperandStartIndex > 0)
             {
-                expresionAfterOperation += expresssion[0..j];
+                expresionAfterOperation += expresssion[0..leftOperandStartIndex];
             }
 
             double operationResult = PerformOperation(operation, leftOperand, rightOperand);
             expresionAfterOperation += operationResult;
 
-            if (k < expresssion.Length - 1)
+            if (rightOperandEndIndex < expresssion.Length - 1)
             {
-                expresionAfterOperation += expresssion[(k + 1)..expresssion.Length];
+                expresionAfterOperation += expresssion[(rightOperandEndIndex + 1)..];
             }
 
             if (IsNumber(expresionAfterOperation))
