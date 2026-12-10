@@ -5,7 +5,7 @@ using System.Text;
 internal class InputWriter
 {
     private static string AllowedOperations = "+-/*";
-    private readonly Stack<char> RoundBrakets = new();
+    private readonly Stack<char> RoundBrackets = new();
     private (short prev, short curr) State = (0, 0);
 
     public string Write()
@@ -40,7 +40,7 @@ internal class InputWriter
             else if (c == '(')
             {
                 State = (State.curr, 4);
-                RoundBrakets.Push('(');
+                RoundBrackets.Push('(');
             }
             else if (c == '-')
             {
@@ -68,7 +68,7 @@ internal class InputWriter
                 input.Append(c);
                 Console.Write(c);
             }
-            else if (c == ')' && RoundBrakets.TryPop(out char r))
+            else if (c == ')' && RoundBrackets.TryPop(out char r))
             {
                 State = (State.curr, 2);
 
@@ -79,7 +79,7 @@ internal class InputWriter
             {
                 input.Append('*');
                 Console.Write('*');
-                RoundBrakets.Push('(');
+                RoundBrackets.Push('(');
 
                 input.Append(c);
                 Console.Write(c);
@@ -93,7 +93,7 @@ internal class InputWriter
             if (c == '(')
             {
                 input.Append(c);
-                RoundBrakets.Push('(');
+                RoundBrackets.Push('(');
                 Console.Write(c);
             }
             else if (AllowedOperations.Contains(c))

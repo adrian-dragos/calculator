@@ -26,7 +26,7 @@ internal sealed class AlgebraCalculatorTest
     [DataRow("1+50+9", 60.0)]
     [DataRow("1+5+5+1+1", 13.0)]
     [DataRow("100+5+5+1+1", 112.0)]
-    public void AlebraCalcualtorOnlyAdditionsTest(string input, double expectedResult)
+    public void AlgebraCalcualtorOnlyAdditionsTest(string input, double expectedResult)
     {
         // Arrange
 
@@ -293,7 +293,7 @@ internal sealed class AlgebraCalculatorTest
     [DataRow("-10/0+5")]
     [DataRow("10/-0*5")]
     [DataRow("-10/0/5")]
-    public void DevideByZeroExceptionTest(string input)
+    public void DivideByZeroExceptionTest(string input)
     {
         // Arrange
 
@@ -305,7 +305,7 @@ internal sealed class AlgebraCalculatorTest
     [TestMethod]
     [DataRow("10/0")]
     [DataRow("10/(0)")]
-    public void DevideByZeroPositiveInfinityTest(string input)
+    public void DivideByZeroPositiveInfinityTest(string input)
     {
         // Act
         double result = AlgebraCalculator.Calculate(input);
@@ -317,7 +317,7 @@ internal sealed class AlgebraCalculatorTest
     [TestMethod]
     [DataRow("-10/0")]
     [DataRow("10/(-0)")]
-    public void DevideByZeroNegativeInfinityTest(string input)
+    public void DivideByZeroNegativeInfinityTest(string input)
     {
         // Act
         double result = AlgebraCalculator.Calculate(input);
