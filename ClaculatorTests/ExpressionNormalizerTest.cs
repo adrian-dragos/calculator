@@ -21,5 +21,4 @@ internal sealed class ExpressionNormalizerTest
         // Assert
         Assert.AreEqual(expextedResult, result);
     }
-
 }
