@@ -44,14 +44,14 @@ internal static class AlgebraCalculator
                 double resultOfExpressionInsideRoundBrackets = PerformCalculation(expressionInsideRoundBrackets);
 
                 string expressionAfterOperation = string.Empty;
-                if (j > 0)
+                if (openingRoundBracketIndex > 0)
                 {
                     expressionAfterOperation = expression[0..openingRoundBracketIndex];
                 }
 
                 expressionAfterOperation += resultOfExpressionInsideRoundBrackets;
 
-                if (i + 1 < expression.Length)
+                if (closingRoundBracketIndex + 1 < expression.Length)
                 {
                     expressionAfterOperation += expression[(closingRoundBracketIndex + 1)..];
                 }
