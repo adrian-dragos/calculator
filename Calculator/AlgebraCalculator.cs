@@ -74,7 +74,7 @@ internal static class AlgebraCalculator
                 }
                 j++;
 
-                double opperand1 = double.Parse(expresssion[j..i]);
+                double leftOperand = double.Parse(expresssion[j..i]);
 
                 int k = i + 1;
                 if (expresssion[k] == '-')
@@ -84,9 +84,8 @@ internal static class AlgebraCalculator
                 for (; k < expresssion.Length && (char.IsDigit(expresssion[k]) || expresssion[k] == '.'); k++) { }
                 k--;
 
-                double opperand2 = double.Parse(expresssion[(i + 1)..(k + 1)]);
+                double rightOperand = double.Parse(expresssion[(i + 1)..(k + 1)]);
 
-                double operationResult = PerformOperation(expresssion[i], opperand1, opperand2);
 
                 string newInput = string.Empty;
 
@@ -95,6 +94,7 @@ internal static class AlgebraCalculator
                     newInput += expresssion[0..j];
                 }
 
+                double operationResult = PerformOperation(expresssion[i], leftOperand, rightOperand);
                 newInput += operationResult;
 
                 if (k < expresssion.Length - 1)
@@ -126,7 +126,7 @@ internal static class AlgebraCalculator
 
                 j++;
 
-                double opperand1 = double.Parse(expresssion[j..i]);
+                double leftOperand = double.Parse(expresssion[j..i]);
 
                 int k = i + 1;
                 if (expresssion[i] == '-' || expresssion[i] == '+')
@@ -136,9 +136,8 @@ internal static class AlgebraCalculator
                 for (; k < expresssion.Length && (char.IsDigit(expresssion[k]) || expresssion[k] == '.'); k++) { }
                 k--;
 
-                double opperand2 = double.Parse(expresssion[(i + 1)..(k + 1)]);
+                double rightOperand = double.Parse(expresssion[(i + 1)..(k + 1)]);
 
-                double operationResult = PerformOperation(expresssion[i], opperand1, opperand2) ;
 
                 string newInput = string.Empty;
 
@@ -147,6 +146,7 @@ internal static class AlgebraCalculator
                     newInput += expresssion[0..j];
                 }
 
+                double operationResult = PerformOperation(expresssion[i], leftOperand, rightOperand);
                 newInput += operationResult;
 
                 if (k < expresssion.Length - 1)
@@ -197,13 +197,13 @@ internal static class AlgebraCalculator
         return false;
     }
 
-    private static double PerformOperation(char operation, double operand1, double operand2)
+    private static double PerformOperation(char operation, double leftOperand, double rightOperand)
         => operation switch
         {
-            '+' => operand1 + operand2,
-            '-' => operand1 - operand2,
-            '*' => operand1 * operand2,
-            '/' => operand1 / operand2,
+            '+' => leftOperand + rightOperand,
+            '-' => leftOperand - rightOperand,
+            '*' => leftOperand * rightOperand,
+            '/' => leftOperand / rightOperand,
             _ => throw new ArgumentException("Invalid operation!")
         };
 }
