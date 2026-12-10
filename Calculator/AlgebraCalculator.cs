@@ -68,7 +68,7 @@ internal static class AlgebraCalculator
                 }
 
                 int j;
-                for (j = i - 1; j >= 0 && char.IsDigit(input[j]); j--) { }
+                for (j = i - 1; j >= 0 && (char.IsDigit(input[j]) || input[j] == '.'); j--) { }
 
                 if (j == 0 && input[j] == '-')
                 {
@@ -83,7 +83,7 @@ internal static class AlgebraCalculator
                 {
                     k++;
                 }
-                for (; k < input.Length && char.IsDigit(input[k]); k++) { }
+                for (; k < input.Length && (char.IsDigit(input[k]) || input[k] == '.'); k++) { }
                 k--;
 
                 double opperand2 = double.Parse(input[(i + 1)..(k + 1)]);

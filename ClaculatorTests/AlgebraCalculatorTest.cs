@@ -1,4 +1,6 @@
 ﻿using Calculator;
+using static System.Math;
+
 
 namespace ClaculatorTests;
 
@@ -23,8 +25,8 @@ public sealed class AlgebraCalculatorTest
     [DataRow("1+1", 2.0)]
     [DataRow("1+50+9", 60.0)]
     [DataRow("1+5+5+1+1", 13.0)]
-    [DataRow("-100+5+5+1+1", -88.0)]
-    public void AlebraCalcualtorAdditionSimpleTest(string input, double expectedResult)
+    [DataRow("100+5+5+1+1", 112.0)]
+    public void AlebraCalcualtorOnlyAdditionsTest(string input, double expectedResult)
     {
         // Arrange
 
@@ -40,7 +42,28 @@ public sealed class AlgebraCalculatorTest
     [DataRow("9-5-1", 3.0)]
     [DataRow("10-2-3", 5.0)]
     [DataRow("20-5-50-5", -40.0)]
-    public void AlgebraCalculatorSubtractionSimpleTest(string input, double expectedResult)
+    [DataRow("-5-8", -13.0)]
+    [DataRow("-12-7-3", -22.0)]
+    [DataRow("-45-123", -168.0)]
+    [DataRow("-678-91-4", -773.0)]
+    [DataRow("-1234-56", -1290.0)]
+    [DataRow("-9-876-54-3", -942.0)]
+    [DataRow("-123-456-789", -1368.0)]
+    [DataRow("-2345-678-91", -3114.0)]
+    [DataRow("-4567-89-123-4", -4783.0)]
+    [DataRow("-9876-543-21-8-5", -10453.0)]
+    [DataRow("-12345-6789", -19134.0)]
+    [DataRow("-23456-789-123", -24368.0)]
+    [DataRow("-34567-1234-56-7", -35864.0)]
+    [DataRow("-45678-9123-456-78", -55335.0)]
+    [DataRow("-56789-1234-567-89-6", -58685.0)]
+    [DataRow("-6789-12345-678-9-12", -19833.0)]
+    [DataRow("-78901-234-56", -79191.0)]
+    [DataRow("-87654-1234-567-89", -89544.0)]
+    [DataRow("-98765-432-10-8-3", -99218.0)]
+    [DataRow("-54321-12345-6789-234-56", -73745.0)]
+
+    public void AlgebraCalculatorOnlySubtractionTest(string input, double expectedResult)
     {
         // Arrange
 
@@ -64,7 +87,14 @@ public sealed class AlgebraCalculatorTest
     [DataRow("(-2)*(-3)", 6.0)]
     [DataRow("(-2)*3*4", -24.0)]
     [DataRow("(-1)*5*(-5)*2*(-1)*(-1)", 50.0)]
-    public void AlgebraCalculatorMultiplicationSimpleTest(string input, double expectedResult)
+    [DataRow("2*3*4*5*6*7", 5040.0)]
+    [DataRow("(-12)*5*3*2*4*6", -8640.0)]
+    [DataRow("25*(-4)*10*3*(-2)*5*2", 60000.0)]
+    [DataRow("(-123)*2*3*4*5*6", -88560.0)]
+    [DataRow("11*12*13*2*3*4*5", 205920.0)]
+    [DataRow("(-5)*(-8)*12*(-3)*2*4*5*2", -115200.0)]
+    [DataRow("100*(-2)*3*(-4)*5*6*(-1)*2", -144000.0)]
+    public void AlgebraCalculatorMultiplicationTest(string input, double expectedResult)
     {
         // Arrange
 
@@ -81,7 +111,14 @@ public sealed class AlgebraCalculatorTest
     [DataRow("15/3", 5.0)]
     [DataRow("20/2/2", 5.0)]
     [DataRow("7/2", 3.5)]
-    public void AlgebraCalculatorDivisionSimpleTest(string input, double expectedResult)
+    [DataRow("120/2/3/2/5/2", 1.0)]
+    [DataRow("(-2400)/(-4)/3/2/5", 20.0)]
+    [DataRow("10000/10/5/2/2/5", 10.0)]
+    [DataRow("(-14400)/2/(-3)/4/5/2", 60.0)]
+    [DataRow("72000/12/10/2/3/5", 20.0)]
+    [DataRow("(-86400)/(-6)/4/5/3/2", 120.0)]
+    [DataRow("99999/3/11/7/13", 33.299700)]
+    public void AlgebraCalculatorDivisionOnlyTest(string input, double expectedResult)
     {
         // Arrange
 
@@ -89,7 +126,7 @@ public sealed class AlgebraCalculatorTest
         double actualResult = AlgebraCalculator.Calculate(input);
 
         // Assert
-        Assert.AreEqual(expectedResult, actualResult);
+        Assert.AreEqual(expectedResult, Round(actualResult, 6));
     }
 
     [TestMethod]
