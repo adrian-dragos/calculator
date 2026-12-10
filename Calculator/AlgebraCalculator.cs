@@ -4,8 +4,6 @@ namespace Calculator;
 
 internal static class AlgebraCalculator
 {
-    public static string TestInput = "1+(13+24-2)";
-
     public static double Calculate(string expression)
     {
         if (string.IsNullOrWhiteSpace(expression))
