@@ -45,12 +45,13 @@ internal static class AlgebraCalculator
                 double resultOfExpressionInsideRoundBrackets = PerformCalculation(expressionInsideRoundBrackets);
                 string rewrittenExpressionWithPerformedOperation = RewriteExpressionWithOperationResult(expression, openingRoundBracketIndex, closingRoundBracketIndex, resultOfExpressionInsideRoundBrackets);
 
-                if (IsNumber(rewrittenExpressionWithPerformedOperation))
+                if (!IsNumber(rewrittenExpressionWithPerformedOperation))
                 {
-                    return double.Parse(rewrittenExpressionWithPerformedOperation);
+                    return PerformCalculation(rewrittenExpressionWithPerformedOperation);
                 }
 
-                return PerformCalculation(rewrittenExpressionWithPerformedOperation);
+                double result =  double.Parse(rewrittenExpressionWithPerformedOperation);
+                return result;
             }
         }
 
@@ -94,12 +95,13 @@ internal static class AlgebraCalculator
             double operationResult = PerformOperation(operation, leftOperand, rightOperand);
             string rewrittenExpressionWithPerformedOperation = RewriteExpressionWithOperationResult(expression, leftOperandStartIndex, rightOperandIndexEnd, operationResult);
 
-            if (IsNumber(rewrittenExpressionWithPerformedOperation))
+            if (!IsNumber(rewrittenExpressionWithPerformedOperation))
             {
-                return double.Parse(rewrittenExpressionWithPerformedOperation);
+                return PerformCalculation(rewrittenExpressionWithPerformedOperation);
             }
 
-            return PerformCalculation(rewrittenExpressionWithPerformedOperation);
+            double result = double.Parse(rewrittenExpressionWithPerformedOperation);
+            return result;
         }
 
         // 3. find addition or deletion between two numbers and performs the operation if operation exists
@@ -136,12 +138,13 @@ internal static class AlgebraCalculator
             double operationResult = PerformOperation(operation, leftOperand, rightOperand);
             string rewrittenExpressionWithPerformedOperation = RewriteExpressionWithOperationResult(expression, leftOperandStartIndex, rightOperandEndIndex, operationResult);
 
-            if (IsNumber(rewrittenExpressionWithPerformedOperation))
+            if (!IsNumber(rewrittenExpressionWithPerformedOperation))
             {
-                return double.Parse(rewrittenExpressionWithPerformedOperation);
+                return PerformCalculation(rewrittenExpressionWithPerformedOperation);
             }
 
-            return PerformCalculation(rewrittenExpressionWithPerformedOperation);
+            double result = double.Parse(rewrittenExpressionWithPerformedOperation);
+            return result;
         }
 
         if (!double.TryParse(expression, out double number))
