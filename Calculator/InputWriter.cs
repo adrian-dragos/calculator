@@ -29,18 +29,6 @@ internal class InputWriter
         return result;
     }
 
-    private void PerformBackspace(StringBuilder input)
-    {
-        if (input.Length <= 0)
-        {
-            return;
-        }
-
-
-        input.Length--;
-        Console.Write("\b \b");
-    }
-
     private void WriteIfAllowed(StringBuilder input, char c)
     {
         if (State.curr == 0)
