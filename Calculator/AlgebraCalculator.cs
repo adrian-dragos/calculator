@@ -62,7 +62,7 @@ internal static class AlgebraCalculator
             }
         }
 
-        // find multiplication or devision between 2 numbers and perfroms the operation
+        // 2. find multiplication or devision between 2 numbers and perfroms the operation
         for (int i = 0; i < expresssion.Length; i++)
         {
             char operation = expresssion[i];
@@ -118,7 +118,7 @@ internal static class AlgebraCalculator
             return PerfromCalculation(expressionAfterOpperation);
         }
 
-        // find addition or deletion between two numbers and perfroms the operation
+        // 3. find addition or deletion between two numbers and perfroms the operation
         for (int i = 0; i < expresssion.Length; i++)
         {
             char operation = expresssion[i];
