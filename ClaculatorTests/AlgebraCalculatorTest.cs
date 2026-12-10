@@ -287,6 +287,8 @@ public sealed class AlgebraCalculatorTest
     [TestMethod]
     [DataRow("5+10/0")]
     [DataRow("10/0+5")]
+    [DataRow("10/0*5")]
+    [DataRow("10/0/5")]
     public void DevideByZeroExceptionTest(string input)
     {
         // Arrange
