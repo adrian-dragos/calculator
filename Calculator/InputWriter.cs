@@ -149,6 +149,10 @@ internal class InputWriter
             {
                 _state = 1;
             }
+            else
+            {
+                return;
+            }
 
             Write(Input, c);
             return;
@@ -221,7 +225,7 @@ internal class InputWriter
                 _state = 4;
                 _roundBrackets.Push('(');
             }
-            else if ((c >= '1' && c <= '9'))
+            else if (c >= '1' && c <= '9')
             {
                 _state = 1;
             }

@@ -1,23 +1,24 @@
 ﻿using Calculator;
 
-Console.Write("Enter calculation: ");
-
-InputWriter reader = new();
-string input = reader.Write();
-
-//return;
-//string input = "";
-
-ExpressionNormalizer.Normalize(input);
-
-
-Console.WriteLine();
-try
+while (true)
 {
-    double result = AlgebraCalculator.Calculate(input);
-    Console.WriteLine($"Result: {result}");
-}
-catch (Exception)
-{
-    Console.WriteLine($"Result: Error");
+    Console.Write("Enter calculation: ");
+
+    InputWriter reader = new();
+    string input = reader.Write();
+
+
+    string normalizedInput = ExpressionNormalizer.Normalize(input);
+
+
+    Console.WriteLine();
+    try
+    {
+        double result = AlgebraCalculator.Calculate(normalizedInput);
+        Console.WriteLine($"Result: {result}");
+    }
+    catch (Exception)
+    {
+        Console.WriteLine($"Result: Error");
+    }
 }
