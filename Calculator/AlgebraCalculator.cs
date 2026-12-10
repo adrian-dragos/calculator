@@ -18,7 +18,7 @@ internal static class AlgebraCalculator
 
     private static double Perform(string expresssion)
     {
-        // solve brackets
+        // find brackets and perform operations inside brackets
         for (int i = 0; i < expresssion.Length; i++)
         {
             if (expresssion[i] == ')')
