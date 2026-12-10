@@ -22,7 +22,7 @@ internal static class AlgebraCalculator
     // 3. Addition (+) and subtraction (-)
     private static double PerformCalculation(string expression)
     {
-        // 1. find brackets and perform operations inside brackets
+        // 1. find pair of round brackets and perform operations inside them if pair of brackets exists
         for (int i = 0; i < expression.Length; i++)
         {
             if (expression[i] != ')')
@@ -54,7 +54,7 @@ internal static class AlgebraCalculator
             }
         }
 
-        // 2. find multiplication or division between 2 numbers and performs the operation
+        // 2. find multiplication or division between two numbers and performs the operation in operation exists
         for (int i = 0; i < expression.Length; i++)
         {
             char operation = expression[i];
@@ -103,7 +103,7 @@ internal static class AlgebraCalculator
             return PerformCalculation(rewrittenExpressionWIthPerformedOperation);
         }
 
-        // 3. find addition or deletion between two numbers and performs the operation
+        // 3. find addition or deletion between two numbers and performs the operation if operation exists
         for (int i = 0; i < expression.Length; i++)
         {
             char operation = expression[i];
