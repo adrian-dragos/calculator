@@ -179,12 +179,12 @@ internal static class AlgebraCalculator
             }
         }
 
-        if (double.TryParse(expresssion, out double number))
+        if (!double.TryParse(expresssion, out double number))
         {
-            return number;
+            throw new Exception("Something went wrong!");
         }
 
-        return 0;
+        return number;
     }
 
     private static bool IsNumber(string s)
