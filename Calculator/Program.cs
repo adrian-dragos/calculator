@@ -1,11 +1,13 @@
 ﻿using Calculator;
 
-//Console.Write("Enter calculation: ");
+Console.Write("Enter calculation: ");
 
-//InputWriter reader = new();
-//string input = reader.Write();
-return;
-string input = "";
+InputWriter reader = new();
+string input = reader.Write();
+
+//return;
+//string input = "";
+
 ExpressionNormalizer.Normalize(input);
 
 
