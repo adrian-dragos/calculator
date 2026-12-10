@@ -11,7 +11,7 @@ internal static class AlgebraCalculator
             return 0;
         }
 
-        double result = PerfromCalculation(expression);
+        double result = PerformCalculation(expression);
 
         return result;
     }
@@ -20,55 +20,55 @@ internal static class AlgebraCalculator
     // 1. Round brackets ()
     // 2. Multiplication (*) and division (/)
     // 3. Addition (+) and subtraction (-)
-    private static double PerfromCalculation(string expresssion)
+    private static double PerformCalculation(string expression)
     {
         // 1. find brackets and perform operations inside brackets
-        for (int i = 0; i < expresssion.Length; i++)
+        for (int i = 0; i < expression.Length; i++)
         {
-            if (expresssion[i] != ')')
+            if (expression[i] != ')')
             {
                 continue;
             }
 
-            int clsoingRoundBracketIndex = i;
+            int closingRoundBracketIndex = i;
 
             for (int j = i - 1; j >= 0; j--)
             {
-                if (expresssion[j] != '(')
+                if (expression[j] != '(')
                 {
                     continue;
                 }
 
-                int openingRoundBracktIndex = j;
-                string expressionInsideRoundBrackets = expresssion[(openingRoundBracktIndex + 1)..clsoingRoundBracketIndex];
-                double resultOfExpressionInsideRoundBrackets = PerfromCalculation(expressionInsideRoundBrackets);
+                int openingRoundBracketIndex = j;
+                string expressionInsideRoundBrackets = expression[(openingRoundBracketIndex + 1)..closingRoundBracketIndex];
+                double resultOfExpressionInsideRoundBrackets = PerformCalculation(expressionInsideRoundBrackets);
 
-                string expressionAfterOpperation = string.Empty;
+                string expressionAfterOperation = string.Empty;
                 if (j > 0)
                 {
-                    expressionAfterOpperation = expresssion[0..openingRoundBracktIndex];
+                    expressionAfterOperation = expression[0..openingRoundBracketIndex];
                 }
 
-                expressionAfterOpperation += resultOfExpressionInsideRoundBrackets;
+                expressionAfterOperation += resultOfExpressionInsideRoundBrackets;
 
-                if (i + 1 < expresssion.Length)
+                if (i + 1 < expression.Length)
                 {
-                    expressionAfterOpperation += expresssion[(clsoingRoundBracketIndex + 1)..];
+                    expressionAfterOperation += expression[(closingRoundBracketIndex + 1)..];
                 }
 
-                if (IsNumber(expressionAfterOpperation))
+                if (IsNumber(expressionAfterOperation))
                 {
-                    return double.Parse(expressionAfterOpperation);
+                    return double.Parse(expressionAfterOperation);
                 }
 
-                return PerfromCalculation(expressionAfterOpperation);
+                return PerformCalculation(expressionAfterOperation);
             }
         }
 
-        // 2. find multiplication or devision between 2 numbers and perfroms the operation
-        for (int i = 0; i < expresssion.Length; i++)
+        // 2. find multiplication or division between 2 numbers and performs the operation
+        for (int i = 0; i < expression.Length; i++)
         {
-            char operation = expresssion[i];
+            char operation = expression[i];
             if (operation != '*' && operation != '/')
             {
                 continue;
@@ -76,107 +76,87 @@ internal static class AlgebraCalculator
 
             int operationIndex = i;
 
-            ThrowIfLeftOrRigthOperandIsInfinity(expresssion[operationIndex - 1], expresssion[(operationIndex + 1)..]);
+            ThrowIfLeftOrRightOperandIsInfinity(expression[operationIndex - 1], expression[(operationIndex + 1)..]);
 
+            // get left operand 
             int j;
-            for (j = operationIndex - 1; j >= 0 && (char.IsDigit(expresssion[j]) || expresssion[j] == '.'); j--) { }
+            for (j = operationIndex - 1; j >= 0 && (char.IsDigit(expression[j]) || expression[j] == '.'); j--) { }
 
-            if (j == 0 && expresssion[j] == '-')
+            if (j == 0 && expression[j] == '-')
             {
                 j--;
             }
 
             int leftOperandStartIndex = j + 1;
+            double leftOperand = double.Parse(expression[leftOperandStartIndex..operationIndex]);
 
-            double leftOperand = double.Parse(expresssion[leftOperandStartIndex..operationIndex]);
-
+            // get right operand
             j = operationIndex + 1;
-            if (expresssion[j] == '-')
+            if (expression[j] == '-')
             {
                 j++;
             }
-            for (; j < expresssion.Length && (char.IsDigit(expresssion[j]) || expresssion[j] == '.'); j++) { }
-            int rigthOperandIndexEnd = j - 1;
+            for (; j < expression.Length && (char.IsDigit(expression[j]) || expression[j] == '.'); j++) { }
 
-            double rightOperand = double.Parse(expresssion[(operationIndex + 1)..(rigthOperandIndexEnd + 1)]);
+            int rightOperandIndexEnd = j - 1;
+            double rightOperand = double.Parse(expression[(operationIndex + 1)..(rightOperandIndexEnd + 1)]);
 
-
-            string expressionAfterOpperation = string.Empty;
-
-            if (j > 0)
-            {
-                expressionAfterOpperation += expresssion[0..leftOperandStartIndex];
-            }
-
+            // expression after operation
             double operationResult = PerformOperation(operation, leftOperand, rightOperand);
-            expressionAfterOpperation += operationResult;
+            string expressionAfterOperation = UpdateExpressionWithOperationResult(expression, leftOperandStartIndex, rightOperandIndexEnd, operationResult);
 
-            if (rigthOperandIndexEnd < expresssion.Length - 1)
+            // calculate new expression or return if we have an result
+            if (IsNumber(expressionAfterOperation))
             {
-                expressionAfterOpperation += expresssion[(rigthOperandIndexEnd + 1)..expresssion.Length];
+                return double.Parse(expressionAfterOperation);
             }
 
-            if (IsNumber(expressionAfterOpperation))
-            {
-                return double.Parse(expressionAfterOpperation);
-            }
-
-            return PerfromCalculation(expressionAfterOpperation);
+            return PerformCalculation(expressionAfterOperation);
         }
 
-        // 3. find addition or deletion between two numbers and perfroms the operation
-        for (int i = 0; i < expresssion.Length; i++)
+        // 3. find addition or deletion between two numbers and performs the operation
+        for (int i = 0; i < expression.Length; i++)
         {
-            char operation = expresssion[i];
+            char operation = expression[i];
             if (operation != '+' && (operation != '-' || i == 0))
             {
                 continue;
             }
             int operationIndex = i;
 
-            ThrowIfLeftOrRigthOperandIsInfinity(expresssion[operationIndex - 1], expresssion[(operationIndex + 1)..]);
+            ThrowIfLeftOrRightOperandIsInfinity(expression[operationIndex - 1], expression[(operationIndex + 1)..]);
 
+            // get left operand 
             int j;
-            for (j = operationIndex - 1; j >= 0 && (char.IsDigit(expresssion[j]) || expresssion[j] == '-' || expresssion[j] == '.'); j--) { }
+            for (j = operationIndex - 1; j >= 0 && (char.IsDigit(expression[j]) || expression[j] == '-' || expression[j] == '.'); j--) { }
+
             int leftOperandStartIndex = j + 1;
+            double leftOperand = double.Parse(expression[leftOperandStartIndex..operationIndex]);
 
-            double leftOperand = double.Parse(expresssion[leftOperandStartIndex..operationIndex]);
-
+            // get right operand
             j = operationIndex + 1;
             if (operation == '-' || operation == '+')
             {
                 j++;
             }
-            for (; j < expresssion.Length && (char.IsDigit(expresssion[j]) || expresssion[j] == '.'); j++) { }
+            for (; j < expression.Length && (char.IsDigit(expression[j]) || expression[j] == '.'); j++) { }
+
             int rightOperandEndIndex = j - 1;
+            double rightOperand = double.Parse(expression[(operationIndex + 1)..(rightOperandEndIndex + 1)]);
 
-            double rightOperand = double.Parse(expresssion[(operationIndex + 1)..(rightOperandEndIndex + 1)]);
-
-
-            string expresionAfterOperation = string.Empty;
-
-            if (leftOperandStartIndex > 0)
-            {
-                expresionAfterOperation += expresssion[0..leftOperandStartIndex];
-            }
-
+            // expression after operation
             double operationResult = PerformOperation(operation, leftOperand, rightOperand);
-            expresionAfterOperation += operationResult;
+            string expressionAfterOperation = UpdateExpressionWithOperationResult(expression, leftOperandStartIndex, rightOperandEndIndex, operationResult);
 
-            if (rightOperandEndIndex < expresssion.Length - 1)
+            if (IsNumber(expressionAfterOperation))
             {
-                expresionAfterOperation += expresssion[(rightOperandEndIndex + 1)..];
+                return double.Parse(expressionAfterOperation);
             }
 
-            if (IsNumber(expresionAfterOperation))
-            {
-                return double.Parse(expresionAfterOperation);
-            }
-
-            return PerfromCalculation(expresionAfterOperation);
+            return PerformCalculation(expressionAfterOperation);
         }
 
-        if (!double.TryParse(expresssion, out double number))
+        if (!double.TryParse(expression, out double number))
         {
             throw new Exception("Something went wrong!");
         }
@@ -184,13 +164,32 @@ internal static class AlgebraCalculator
         return number;
     }
 
-    private static void ThrowIfLeftOrRigthOperandIsInfinity(char leftOperand, string rightExpression)
+    private static string UpdateExpressionWithOperationResult(string expression, int leftOperandStartIndex, int rightOperandEndIndex, double operationResult)
     {
-        bool isLeftOperandInfinity = CheckIfItIsInfity(leftOperand.ToString());
-        bool isRigthOperandInfinity = rightExpression[0] == '-' ? CheckIfItIsInfity(rightExpression[1].ToString())
-            : CheckIfItIsInfity(rightExpression[0].ToString());
+        string expressionAfterOperation = string.Empty;
 
-        if (isLeftOperandInfinity || isRigthOperandInfinity)
+        if (leftOperandStartIndex > 0)
+        {
+            expressionAfterOperation += expression[0..leftOperandStartIndex];
+        }
+
+        expressionAfterOperation += operationResult;
+
+        if (rightOperandEndIndex < expression.Length - 1)
+        {
+            expressionAfterOperation += expression[(rightOperandEndIndex + 1)..];
+        }
+
+        return expressionAfterOperation;
+    }
+
+    private static void ThrowIfLeftOrRightOperandIsInfinity(char leftOperand, string rightExpression)
+    {
+        bool isLeftOperandInfinity = CheckIfItIsInfinity(leftOperand.ToString());
+        bool isRightOperandInfinity = rightExpression[0] == '-' ? CheckIfItIsInfinity(rightExpression[1].ToString())
+            : CheckIfItIsInfinity(rightExpression[0].ToString());
+
+        if (isLeftOperandInfinity || isRightOperandInfinity)
         {
             throw new InvalidOperationException();
         }
@@ -206,7 +205,7 @@ internal static class AlgebraCalculator
             return true;
         }
 
-        if (CheckIfItIsInfity(s))
+        if (CheckIfItIsInfinity(s))
         {
             return true;
         }
@@ -214,7 +213,7 @@ internal static class AlgebraCalculator
         return false;
     }
 
-    private static bool CheckIfItIsInfity(string s)
+    private static bool CheckIfItIsInfinity(string s)
     {
         if (double.TryParse(s, out double d))
         {
