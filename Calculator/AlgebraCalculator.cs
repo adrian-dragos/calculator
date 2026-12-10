@@ -65,10 +65,7 @@ internal static class AlgebraCalculator
             char operation = expresssion[i];
             if (operation == '*' || operation == '/')
             {
-                if (CheckIfItIsInfity(expresssion[i - 1].ToString()) || CheckIfItIsInfity(expresssion[i + 1].ToString()))
-                {
-                    throw new InvalidOperationException();
-                }
+                ThrowIfLeftOrRigthOperandIsInfinity(expresssion[i - 1], expresssion[i + 1]);
 
                 int j;
                 for (j = i - 1; j >= 0 && (char.IsDigit(expresssion[j]) || expresssion[j] == '.'); j--) { }
@@ -120,12 +117,9 @@ internal static class AlgebraCalculator
         for (int i = 0; i < expresssion.Length; i++)
         {
             char operation = expresssion[i];
-            if (i != 0 && (operation == '+' || operation == '-'))
+            if (operation == '+' || (operation == '-' && i != 0))
             {
-                if (CheckIfItIsInfity(expresssion[i - 1].ToString()) || CheckIfItIsInfity(expresssion[i + 1].ToString()))
-                {
-                    throw new InvalidOperationException();
-                }
+                ThrowIfLeftOrRigthOperandIsInfinity(expresssion[i - 1], expresssion[i + 1]);
 
                 int j;
                 for (j = i - 1; j >= 0 && (char.IsDigit(expresssion[j]) || expresssion[j] == '-' || expresssion[j] == '.'); j--) { }
@@ -175,6 +169,16 @@ internal static class AlgebraCalculator
         }
 
         return number;
+    }
+
+    private static void ThrowIfLeftOrRigthOperandIsInfinity(char leftOperand, char rightOpearnd)
+    {
+        if (!CheckIfItIsInfity(leftOperand.ToString()) && !CheckIfItIsInfity(rightOpearnd.ToString()))
+        {
+            return;
+        }
+
+        throw new InvalidOperationException();
     }
 
     private static bool IsNumber(string s)
