@@ -118,6 +118,16 @@ public sealed class AlgebraCalculatorTest
     [DataRow("72000/12/10/2/3/5", 20.0)]
     [DataRow("(-86400)/(-6)/4/5/3/2", 120.0)]
     [DataRow("99999/3/11/7/13", 33.299700)]
+    [DataRow("10/3", 3.333333)]
+    [DataRow("1/6", 0.166667)]
+    [DataRow("100/7", 14.285714)]
+    [DataRow("(-10)/3", -3.333333)]
+    [DataRow("25/6/2", 2.083333)]
+    [DataRow("1000/3/7", 47.619048)]
+    [DataRow("(-100)/6/3", -5.555556)]
+    [DataRow("999/11/7", 12.974026)]
+    [DataRow("12345/7/3", 587.857143)]
+    [DataRow("1/3/3/3", 0.037037)]
     public void AlgebraCalculatorDivisionOnlyTest(string input, double expectedResult)
     {
         // Arrange
