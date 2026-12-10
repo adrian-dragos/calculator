@@ -306,7 +306,6 @@ internal sealed class AlgebraCalculatorTest
     [TestMethod]
     [DataRow("10/0")]
     [DataRow("10/(0)")]
-    [DataRow("10/(0)")]
     public void DevideByZeroPositiveInfinityTest(string input)
     {
         // Act

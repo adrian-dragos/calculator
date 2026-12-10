@@ -34,25 +34,25 @@ internal static class AlgebraCalculator
                         string expressionInsideRoundBrackets = expresssion[(j + 1)..i];
                         double resultOfExpressionInsideRoundBrackets = PerfromCalculation(expressionInsideRoundBrackets);
 
-                        string newInput = string.Empty;
+                        string expressionAfterOpperation = string.Empty;
                         if (j > 0)
                         {
-                            newInput = expresssion[0..j];
+                            expressionAfterOpperation = expresssion[0..j];
                         }
 
-                        newInput += resultOfExpressionInsideRoundBrackets;
+                        expressionAfterOpperation += resultOfExpressionInsideRoundBrackets;
 
                         if (i + 1 < expresssion.Length)
                         {
-                            newInput += expresssion[(i + 1)..];
+                            expressionAfterOpperation += expresssion[(i + 1)..];
                         }
 
-                        if (IsNumber(newInput))
+                        if (IsNumber(expressionAfterOpperation))
                         {
-                            return double.Parse(newInput);
+                            return double.Parse(expressionAfterOpperation);
                         }
 
-                        return PerfromCalculation(newInput);
+                        return PerfromCalculation(expressionAfterOpperation);
 
                     }
                 }
@@ -65,7 +65,7 @@ internal static class AlgebraCalculator
             char operation = expresssion[i];
             if (operation == '*' || operation == '/')
             {
-                ThrowIfLeftOrRigthOperandIsInfinity(expresssion[i - 1], expresssion[i + 1]);
+                ThrowIfLeftOrRigthOperandIsInfinity(expresssion[i - 1], expresssion[(i + 1)..]);
 
                 int j;
                 for (j = i - 1; j >= 0 && (char.IsDigit(expresssion[j]) || expresssion[j] == '.'); j--) { }
@@ -89,27 +89,27 @@ internal static class AlgebraCalculator
                 double rightOperand = double.Parse(expresssion[(i + 1)..(k + 1)]);
 
 
-                string newInput = string.Empty;
+                string expressionAfterOpperation = string.Empty;
 
                 if (j > 0)
                 {
-                    newInput += expresssion[0..j];
+                    expressionAfterOpperation += expresssion[0..j];
                 }
 
                 double operationResult = PerformOperation(operation, leftOperand, rightOperand);
-                newInput += operationResult;
+                expressionAfterOpperation += operationResult;
 
                 if (k < expresssion.Length - 1)
                 {
-                    newInput += expresssion[(k + 1)..expresssion.Length];
+                    expressionAfterOpperation += expresssion[(k + 1)..expresssion.Length];
                 }
 
-                if (IsNumber(newInput))
+                if (IsNumber(expressionAfterOpperation))
                 {
-                    return double.Parse(newInput);
+                    return double.Parse(expressionAfterOpperation);
                 }
 
-                return PerfromCalculation(newInput);
+                return PerfromCalculation(expressionAfterOpperation);
             }
         }
 
@@ -119,7 +119,7 @@ internal static class AlgebraCalculator
             char operation = expresssion[i];
             if (operation == '+' || (operation == '-' && i != 0))
             {
-                ThrowIfLeftOrRigthOperandIsInfinity(expresssion[i - 1], expresssion[i + 1]);
+                ThrowIfLeftOrRigthOperandIsInfinity(expresssion[i - 1], expresssion[(i + 1)..]);
 
                 int j;
                 for (j = i - 1; j >= 0 && (char.IsDigit(expresssion[j]) || expresssion[j] == '-' || expresssion[j] == '.'); j--) { }
@@ -139,27 +139,27 @@ internal static class AlgebraCalculator
                 double rightOperand = double.Parse(expresssion[(i + 1)..(k + 1)]);
 
 
-                string newInput = string.Empty;
+                string expresionAfterOperation = string.Empty;
 
                 if (j > 0)
                 {
-                    newInput += expresssion[0..j];
+                    expresionAfterOperation += expresssion[0..j];
                 }
 
                 double operationResult = PerformOperation(operation, leftOperand, rightOperand);
-                newInput += operationResult;
+                expresionAfterOperation += operationResult;
 
                 if (k < expresssion.Length - 1)
                 {
-                    newInput += expresssion[(k + 1)..expresssion.Length];
+                    expresionAfterOperation += expresssion[(k + 1)..expresssion.Length];
                 }
 
-                if (IsNumber(newInput))
+                if (IsNumber(expresionAfterOperation))
                 {
-                    return double.Parse(newInput);
+                    return double.Parse(expresionAfterOperation);
                 }
 
-                return PerfromCalculation(newInput);
+                return PerfromCalculation(expresionAfterOperation);
             }
         }
 
@@ -171,14 +171,18 @@ internal static class AlgebraCalculator
         return number;
     }
 
-    private static void ThrowIfLeftOrRigthOperandIsInfinity(char leftOperand, char rightOpearnd)
+    private static void ThrowIfLeftOrRigthOperandIsInfinity(char leftOperand, string rightExpression)
     {
-        if (!CheckIfItIsInfity(leftOperand.ToString()) && !CheckIfItIsInfity(rightOpearnd.ToString()))
+        bool isLeftOperandInfinity = CheckIfItIsInfity(leftOperand.ToString());
+        bool isRigthOperandInfinity = rightExpression[0] == '-' ? CheckIfItIsInfity(rightExpression[1].ToString())
+            : CheckIfItIsInfity(rightExpression[0].ToString());
+
+        if (isLeftOperandInfinity || isRigthOperandInfinity)
         {
-            return;
+            throw new InvalidOperationException();
         }
 
-        throw new InvalidOperationException();
+        return;
     }
 
     private static bool IsNumber(string s)
@@ -201,7 +205,7 @@ internal static class AlgebraCalculator
     {
         if (double.TryParse(s, out double d))
         {
-            return d == double.PositiveInfinity || d == double.NegativeInfinity;
+            return d == double.PositiveInfinity;
         }
 
         return false;
