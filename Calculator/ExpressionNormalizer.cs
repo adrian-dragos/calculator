@@ -21,6 +21,11 @@ internal static class ExpressionNormalizer
 
     private static string AddClosedRoundBracketsIfMissing(string expression)
     {
+        if (string.IsNullOrWhiteSpace(expression))
+        {
+            return expression;
+        }
+
         Stack<char> roundBrackets = new();
         foreach (char c in expression)
         {
@@ -40,6 +45,11 @@ internal static class ExpressionNormalizer
 
     private static string NormalizeImplicitMultiplication(string expression)
     {
+        if (string.IsNullOrWhiteSpace(expression))
+        {
+            return expression;
+        }
+
         StringBuilder sb = new();
         sb.Append(expression[0]);
 
