@@ -25,83 +25,32 @@ internal static class AlgebraCalculator
         // 1. find brackets and perform operations inside brackets
         for (int i = 0; i < expresssion.Length; i++)
         {
-            if (expresssion[i] == ')')
+            if (expresssion[i] != ')')
             {
-                for (int j = i - 1; j >= 0; j--)
-                {
-                    if (expresssion[j] == '(')
-                    {
-                        string expressionInsideRoundBrackets = expresssion[(j + 1)..i];
-                        double resultOfExpressionInsideRoundBrackets = PerfromCalculation(expressionInsideRoundBrackets);
-
-                        string expressionAfterOpperation = string.Empty;
-                        if (j > 0)
-                        {
-                            expressionAfterOpperation = expresssion[0..j];
-                        }
-
-                        expressionAfterOpperation += resultOfExpressionInsideRoundBrackets;
-
-                        if (i + 1 < expresssion.Length)
-                        {
-                            expressionAfterOpperation += expresssion[(i + 1)..];
-                        }
-
-                        if (IsNumber(expressionAfterOpperation))
-                        {
-                            return double.Parse(expressionAfterOpperation);
-                        }
-
-                        return PerfromCalculation(expressionAfterOpperation);
-
-                    }
-                }
+                continue;
             }
-        }
 
-        // find multiplication or devision between 2 numbers and perfroms the operation
-        for (int i = 0; i < expresssion.Length; i++)
-        {
-            char operation = expresssion[i];
-            if (operation == '*' || operation == '/')
+            for (int j = i - 1; j >= 0; j--)
             {
-                ThrowIfLeftOrRigthOperandIsInfinity(expresssion[i - 1], expresssion[(i + 1)..]);
-
-                int j;
-                for (j = i - 1; j >= 0 && (char.IsDigit(expresssion[j]) || expresssion[j] == '.'); j--) { }
-
-                if (j == 0 && expresssion[j] == '-')
+                if (expresssion[j] != '(')
                 {
-                    j--;
+                    continue;
                 }
-                j++;
 
-                double leftOperand = double.Parse(expresssion[j..i]);
-
-                int k = i + 1;
-                if (expresssion[k] == '-')
-                {
-                    k++;
-                }
-                for (; k < expresssion.Length && (char.IsDigit(expresssion[k]) || expresssion[k] == '.'); k++) { }
-                k--;
-
-                double rightOperand = double.Parse(expresssion[(i + 1)..(k + 1)]);
-
+                string expressionInsideRoundBrackets = expresssion[(j + 1)..i];
+                double resultOfExpressionInsideRoundBrackets = PerfromCalculation(expressionInsideRoundBrackets);
 
                 string expressionAfterOpperation = string.Empty;
-
                 if (j > 0)
                 {
-                    expressionAfterOpperation += expresssion[0..j];
+                    expressionAfterOpperation = expresssion[0..j];
                 }
 
-                double operationResult = PerformOperation(operation, leftOperand, rightOperand);
-                expressionAfterOpperation += operationResult;
+                expressionAfterOpperation += resultOfExpressionInsideRoundBrackets;
 
-                if (k < expresssion.Length - 1)
+                if (i + 1 < expresssion.Length)
                 {
-                    expressionAfterOpperation += expresssion[(k + 1)..expresssion.Length];
+                    expressionAfterOpperation += expresssion[(i + 1)..];
                 }
 
                 if (IsNumber(expressionAfterOpperation))
@@ -113,54 +62,112 @@ internal static class AlgebraCalculator
             }
         }
 
+        // find multiplication or devision between 2 numbers and perfroms the operation
+        for (int i = 0; i < expresssion.Length; i++)
+        {
+            char operation = expresssion[i];
+            if (operation != '*' && operation != '/')
+            {
+                continue;
+            }
+
+            ThrowIfLeftOrRigthOperandIsInfinity(expresssion[i - 1], expresssion[(i + 1)..]);
+
+            int j;
+            for (j = i - 1; j >= 0 && (char.IsDigit(expresssion[j]) || expresssion[j] == '.'); j--) { }
+
+            if (j == 0 && expresssion[j] == '-')
+            {
+                j--;
+            }
+            j++;
+
+            double leftOperand = double.Parse(expresssion[j..i]);
+
+            int k = i + 1;
+            if (expresssion[k] == '-')
+            {
+                k++;
+            }
+            for (; k < expresssion.Length && (char.IsDigit(expresssion[k]) || expresssion[k] == '.'); k++) { }
+            k--;
+
+            double rightOperand = double.Parse(expresssion[(i + 1)..(k + 1)]);
+
+
+            string expressionAfterOpperation = string.Empty;
+
+            if (j > 0)
+            {
+                expressionAfterOpperation += expresssion[0..j];
+            }
+
+            double operationResult = PerformOperation(operation, leftOperand, rightOperand);
+            expressionAfterOpperation += operationResult;
+
+            if (k < expresssion.Length - 1)
+            {
+                expressionAfterOpperation += expresssion[(k + 1)..expresssion.Length];
+            }
+
+            if (IsNumber(expressionAfterOpperation))
+            {
+                return double.Parse(expressionAfterOpperation);
+            }
+
+            return PerfromCalculation(expressionAfterOpperation);
+        }
+
         // find addition or deletion between two numbers and perfroms the operation
         for (int i = 0; i < expresssion.Length; i++)
         {
             char operation = expresssion[i];
-            if (operation == '+' || (operation == '-' && i != 0))
+            if (operation != '+' && (operation != '-' || i == 0))
             {
-                ThrowIfLeftOrRigthOperandIsInfinity(expresssion[i - 1], expresssion[(i + 1)..]);
-
-                int j;
-                for (j = i - 1; j >= 0 && (char.IsDigit(expresssion[j]) || expresssion[j] == '-' || expresssion[j] == '.'); j--) { }
-
-                j++;
-
-                double leftOperand = double.Parse(expresssion[j..i]);
-
-                int k = i + 1;
-                if (operation == '-' || operation == '+')
-                {
-                    k++;
-                }
-                for (; k < expresssion.Length && (char.IsDigit(expresssion[k]) || expresssion[k] == '.'); k++) { }
-                k--;
-
-                double rightOperand = double.Parse(expresssion[(i + 1)..(k + 1)]);
-
-
-                string expresionAfterOperation = string.Empty;
-
-                if (j > 0)
-                {
-                    expresionAfterOperation += expresssion[0..j];
-                }
-
-                double operationResult = PerformOperation(operation, leftOperand, rightOperand);
-                expresionAfterOperation += operationResult;
-
-                if (k < expresssion.Length - 1)
-                {
-                    expresionAfterOperation += expresssion[(k + 1)..expresssion.Length];
-                }
-
-                if (IsNumber(expresionAfterOperation))
-                {
-                    return double.Parse(expresionAfterOperation);
-                }
-
-                return PerfromCalculation(expresionAfterOperation);
+                continue;
             }
+
+            ThrowIfLeftOrRigthOperandIsInfinity(expresssion[i - 1], expresssion[(i + 1)..]);
+
+            int j;
+            for (j = i - 1; j >= 0 && (char.IsDigit(expresssion[j]) || expresssion[j] == '-' || expresssion[j] == '.'); j--) { }
+
+            j++;
+
+            double leftOperand = double.Parse(expresssion[j..i]);
+
+            int k = i + 1;
+            if (operation == '-' || operation == '+')
+            {
+                k++;
+            }
+            for (; k < expresssion.Length && (char.IsDigit(expresssion[k]) || expresssion[k] == '.'); k++) { }
+            k--;
+
+            double rightOperand = double.Parse(expresssion[(i + 1)..(k + 1)]);
+
+
+            string expresionAfterOperation = string.Empty;
+
+            if (j > 0)
+            {
+                expresionAfterOperation += expresssion[0..j];
+            }
+
+            double operationResult = PerformOperation(operation, leftOperand, rightOperand);
+            expresionAfterOperation += operationResult;
+
+            if (k < expresssion.Length - 1)
+            {
+                expresionAfterOperation += expresssion[(k + 1)..expresssion.Length];
+            }
+
+            if (IsNumber(expresionAfterOperation))
+            {
+                return double.Parse(expresionAfterOperation);
+            }
+
+            return PerfromCalculation(expresionAfterOperation);
         }
 
         if (!double.TryParse(expresssion, out double number))
