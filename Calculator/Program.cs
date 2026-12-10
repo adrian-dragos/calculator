@@ -5,6 +5,7 @@
 //InputWriter reader = new();
 //string input = reader.Write();
 string input = AlgebraCalculator.TestInput;
+ExpressionNormalizer.Normalize(input);
 
 
 Console.WriteLine();

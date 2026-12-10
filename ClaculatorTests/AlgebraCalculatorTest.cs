@@ -5,7 +5,7 @@ using static System.Math;
 namespace ClaculatorTests;
 
 [TestClass]
-public sealed class AlgebraCalculatorTest
+internal sealed class AlgebraCalculatorTest
 {
     [TestMethod]
     public void AlgebraCalculatorTestWhenEmpty()

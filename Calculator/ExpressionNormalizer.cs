@@ -1,0 +1,48 @@
+﻿using System.Text;
+
+namespace Calculator;
+
+internal static class ExpressionNormalizer
+{
+    public static string Normalize(string expression)
+    {
+        if (string.IsNullOrWhiteSpace(expression))
+        {
+            return expression;
+        }
+
+        string result = NormalizeImplciitRounding(expression);
+
+        return result;
+    }
+
+    private static string NormalizeImplciitRounding(string expression)
+    {
+        StringBuilder sb = new();
+        sb.Append(expression[0]);
+
+        for (int i = 1; i < expression.Length; i++)
+        {
+            if (IsImplicitMultiplication(expression[i - 1], expression[i]))
+            {
+                sb.Append('*');
+            }
+
+            sb.Append(expression[i]);
+        }
+
+        string result = sb.ToString();
+        return result;
+    }
+
+    private static bool IsImplicitMultiplication(char firstChar, char secondChar) 
+        => IsDigitFollowedByOpenedRoundBracket(firstChar, secondChar) 
+        || IsClosedRoundBracketFollowedByDigit(firstChar, secondChar) 
+        || IsClosedRoundBraketFollowedByOpenedRoundBraket(firstChar, secondChar);
+
+    private static bool IsClosedRoundBraketFollowedByOpenedRoundBraket(char firstChar, char secondChar) => firstChar == ')' && secondChar == '(';
+
+    private static bool IsClosedRoundBracketFollowedByDigit(char firstChar, char secondChar) => firstChar == ')' && char.IsDigit(secondChar);
+
+    private static bool IsDigitFollowedByOpenedRoundBracket(char firstChar, char secondChar) => char.IsDigit(firstChar) && secondChar == '(';
+}
