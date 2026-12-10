@@ -16,31 +16,31 @@ internal static class AlgebraCalculator
         return result;
     }
 
-    private static double Perform(string input)
+    private static double Perform(string expresssion)
     {
         // solve brackets
-        for (int i = 0; i < input.Length; i++)
+        for (int i = 0; i < expresssion.Length; i++)
         {
-            if (input[i] == ')')
+            if (expresssion[i] == ')')
             {
                 for (int j = i - 1; j >= 0; j--)
                 {
-                    if (input[j] == '(')
+                    if (expresssion[j] == '(')
                     {
-                        string temp = input[(j + 1)..i];
+                        string temp = expresssion[(j + 1)..i];
                         double result = Perform(temp);
 
                         string newInput = string.Empty;
                         if (j > 0)
                         {
-                            newInput = input[0..j];
+                            newInput = expresssion[0..j];
                         }
 
                         newInput += result;
 
-                        if (i + 1 < input.Length)
+                        if (i + 1 < expresssion.Length)
                         {
-                            newInput += input[(i + 1)..];
+                            newInput += expresssion[(i + 1)..];
                         }
 
                         if (IsNumber(newInput))
@@ -56,38 +56,38 @@ internal static class AlgebraCalculator
         }
 
         // find multiplication or devision between 2 numbers
-        for (int i = 0; i < input.Length; i++)
+        for (int i = 0; i < expresssion.Length; i++)
         {
-            if (input[i] == '*' || input[i] == '/')
+            if (expresssion[i] == '*' || expresssion[i] == '/')
             {
-                if (CheckIfItIsInfity(input[i - 1].ToString()) || CheckIfItIsInfity(input[i + 1].ToString()))
+                if (CheckIfItIsInfity(expresssion[i - 1].ToString()) || CheckIfItIsInfity(expresssion[i + 1].ToString()))
                 {
                     throw new InvalidOperationException();
                 }
 
                 int j;
-                for (j = i - 1; j >= 0 && (char.IsDigit(input[j]) || input[j] == '.'); j--) { }
+                for (j = i - 1; j >= 0 && (char.IsDigit(expresssion[j]) || expresssion[j] == '.'); j--) { }
 
-                if (j == 0 && input[j] == '-')
+                if (j == 0 && expresssion[j] == '-')
                 {
                     j--;
                 }
                 j++;
 
-                double opperand1 = double.Parse(input[j..i]);
+                double opperand1 = double.Parse(expresssion[j..i]);
 
                 int k = i + 1;
-                if (input[k] == '-')
+                if (expresssion[k] == '-')
                 {
                     k++;
                 }
-                for (; k < input.Length && (char.IsDigit(input[k]) || input[k] == '.'); k++) { }
+                for (; k < expresssion.Length && (char.IsDigit(expresssion[k]) || expresssion[k] == '.'); k++) { }
                 k--;
 
-                double opperand2 = double.Parse(input[(i + 1)..(k + 1)]);
+                double opperand2 = double.Parse(expresssion[(i + 1)..(k + 1)]);
 
                 double operationResult = 0;
-                if (input[i] == '*')
+                if (expresssion[i] == '*')
                 {
                     operationResult = opperand1 * opperand2;
                 }
@@ -100,14 +100,14 @@ internal static class AlgebraCalculator
 
                 if (j > 0)
                 {
-                    newInput += input[0..j];
+                    newInput += expresssion[0..j];
                 }
 
                 newInput += operationResult;
 
-                if (k < input.Length - 1)
+                if (k < expresssion.Length - 1)
                 {
-                    newInput += input[(k + 1)..input.Length];
+                    newInput += expresssion[(k + 1)..expresssion.Length];
                 }
 
                 if (IsNumber(newInput))
@@ -120,34 +120,34 @@ internal static class AlgebraCalculator
         }
 
         // find addition or deletion between two numbers
-        for (int i = 0; i < input.Length; i++)
+        for (int i = 0; i < expresssion.Length; i++)
         {
-            if (i != 0 && (input[i] == '+' || input[i] == '-'))
+            if (i != 0 && (expresssion[i] == '+' || expresssion[i] == '-'))
             {
-                if (CheckIfItIsInfity(input[i - 1].ToString()) || CheckIfItIsInfity(input[i + 1].ToString()))
+                if (CheckIfItIsInfity(expresssion[i - 1].ToString()) || CheckIfItIsInfity(expresssion[i + 1].ToString()))
                 {
                     throw new InvalidOperationException();
                 }
 
                 int j;
-                for (j = i - 1; j >= 0 && (char.IsDigit(input[j]) || input[j] == '-' || input[j] == '.'); j--) { }
+                for (j = i - 1; j >= 0 && (char.IsDigit(expresssion[j]) || expresssion[j] == '-' || expresssion[j] == '.'); j--) { }
 
                 j++;
 
-                double opperand1 = double.Parse(input[j..i]);
+                double opperand1 = double.Parse(expresssion[j..i]);
 
                 int k = i + 1;
-                if (input[i] == '-' || input[i] == '+')
+                if (expresssion[i] == '-' || expresssion[i] == '+')
                 {
                     k++;
                 }
-                for (; k < input.Length && (char.IsDigit(input[k]) || input[k] == '.'); k++) { }
+                for (; k < expresssion.Length && (char.IsDigit(expresssion[k]) || expresssion[k] == '.'); k++) { }
                 k--;
 
-                double opperand2 = double.Parse(input[(i + 1)..(k + 1)]);
+                double opperand2 = double.Parse(expresssion[(i + 1)..(k + 1)]);
 
                 double operationResult = 0;
-                if (input[i] == '+')
+                if (expresssion[i] == '+')
                 {
                     operationResult = opperand1 + opperand2;
                 }
@@ -160,14 +160,14 @@ internal static class AlgebraCalculator
 
                 if (j > 0)
                 {
-                    newInput += input[0..j];
+                    newInput += expresssion[0..j];
                 }
 
                 newInput += operationResult;
 
-                if (k < input.Length - 1)
+                if (k < expresssion.Length - 1)
                 {
-                    newInput += input[(k + 1)..input.Length];
+                    newInput += expresssion[(k + 1)..expresssion.Length];
                 }
 
                 if (IsNumber(newInput))
@@ -179,7 +179,7 @@ internal static class AlgebraCalculator
             }
         }
 
-        if (double.TryParse(input, out double number))
+        if (double.TryParse(expresssion, out double number))
         {
             return number;
         }
