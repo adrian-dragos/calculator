@@ -11,10 +11,15 @@ internal static class ExpressionNormalizer
             return expression;
         }
 
-        string result = NormalizeImplicitMultiplication(expression);
+        expression = RemoveIfExpressionEndsInOperation(expression);
+        expression = NormalizeImplicitMultiplication(expression);
 
+        string result = expression;
         return result;
     }
+
+    private static string RemoveIfExpressionEndsInOperation(string expression)
+        => expression.TrimEnd('+', '-', '/', '*');
 
     private static string NormalizeImplicitMultiplication(string expression)
     {

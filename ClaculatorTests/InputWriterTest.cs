@@ -14,22 +14,55 @@ internal sealed class InputWriterTest
     }
 
     [TestMethod]
-    public void AlgebraCalculatorTestWhenEmpty()
+    [DataRow("0+1", "0+1")]
+    [DataRow("0001+1", "1+1")]
+    [DataRow("1+2", "1+2")]
+    [DataRow("123", "123")]
+    [DataRow("-----5", "-5")]
+    [DataRow("123/3------5", "123/3-5")]
+    [DataRow("0+1-11/1------5", "0+1-11/1-5")]
+    [DataRow("00-124/*/*////------566+0000001+0-", "0-124-566+1+0-")]
+    [DataRow(")))124-0+0-0/1/1///1", "124-0+0-0/1/1/1")]
+    [DataRow("", "")]
+    public void AlgebraCalculatorSomeTests(string input, string expectedResult)
     {
         // Arrange
-        string input = "0+1";
-        string expectedResult = "0+1";
-
-        var keys = new Queue<ConsoleKeyInfo>();
-
-        keys.Enqueue(new ConsoleKeyInfo('H', ConsoleKey.H, false, false, false));
-        keys.Enqueue(new ConsoleKeyInfo('i', ConsoleKey.I, false, false, false));
-        keys.Enqueue(new ConsoleKeyInfo('\r', ConsoleKey.Enter, false, false, false));
 
         // Act
-        string result = _inputWritter.Write();
+        foreach (char c in input)
+        {
+            _inputWritter.WriteIfAllowed(c);
+        }
+
+        string actualResult = _inputWritter.Input.ToString();
 
         // Assert
-        Assert.AreEqual(expectedResult, input);
+        Assert.AreEqual(expectedResult, actualResult);
+    }
+
+    [TestMethod]
+    [DataRow("-1234", "-1234")]
+    [DataRow("---1234", "-1234")]
+    [DataRow("---0+01", "-0+1")]
+    [DataRow("---0+--", "-0-")]
+    [DataRow("-+/+1", "-1")]
+    [DataRow("-+/+122", "-122")]
+    [DataRow("-+/+1))", "-1")]
+    [DataRow("-+/+012-2", "-12-2")]
+    [DataRow("-+/+0/12-2", "-0/12-2")]
+    public void AlgebraCalculatorTests(string input, string expectedResult)
+    {
+        // Arrange
+
+        // Act
+        foreach (char c in input)
+        {
+            _inputWritter.WriteIfAllowed(c);
+        }
+
+        string actualResult = _inputWritter.Input.ToString();
+
+        // Assert
+        Assert.AreEqual(expectedResult, actualResult);
     }
 }

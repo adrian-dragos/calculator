@@ -5,12 +5,12 @@ using System.Text;
 internal class InputWriter
 {
     private readonly Stack<char> _roundBrackets = new();
+    public readonly StringBuilder Input = new();
 
     private short _state = 0;
 
     public string Write()
     {
-        StringBuilder input = new();
 
         while (true)
         {
@@ -21,15 +21,16 @@ internal class InputWriter
                 break;
             }
 
-            WriteIfAllowed(input, key.KeyChar);
+            WriteIfAllowed(key.KeyChar);
         }
 
-        string result = input.ToString();
+        string result = Input.ToString();
 
         return result;
     }
 
-    private void WriteIfAllowed(StringBuilder input, char c)
+    // TODO: figure out how to make private without breaking tests
+    public void WriteIfAllowed(char c)
     {
         if (_state == 0)
         {
@@ -53,7 +54,8 @@ internal class InputWriter
             {
                 return;
             }
-            Write(input, c);
+            Write(Input, c);
+            return;
         }
 
         if (_state == 1)
@@ -64,7 +66,7 @@ internal class InputWriter
             }
             else if ("+-/*".Contains(c))
             {
-                _state = 1;
+                _state = 2;
             }
             else if (c == '(')
             {
@@ -72,14 +74,15 @@ internal class InputWriter
             }
             else if (c == ')' && _roundBrackets.Count() > 0)
             {
-               
+
                 _state = 3;
             }
             else
             {
                 return;
             }
-            Write(input, c);
+            Write(Input, c);
+            return;
         }
 
         if (_state == 2)
@@ -87,7 +90,7 @@ internal class InputWriter
             if ("+-/*".Contains(c))
             {
                 _state = 2;
-                Backspace(input);
+                Backspace(Input);
             }
             else if (c >= '1' && c <= '9')
             {
@@ -101,7 +104,8 @@ internal class InputWriter
             {
                 return;
             }
-            Write(input, c);
+            Write(Input, c);
+            return;
         }
 
         if (_state == 4)
@@ -122,7 +126,8 @@ internal class InputWriter
             {
                 return;
             }
-            Write(input, c);
+            Write(Input, c);
+            return;
         }
 
         if (_state == 5)
@@ -130,10 +135,14 @@ internal class InputWriter
             if (c == '0')
             {
                 _state = 5;
-                Backspace(input);
+                Backspace(Input);
             }
             else if (c >= '1' && c <= '9')
             {
+                if (Input.Length >= 1 && Input[^1] == '0')
+                {
+                    Backspace(Input);
+                }
                 _state = 1;
             }
             else if ("+-/*".Contains(c))
@@ -149,7 +158,8 @@ internal class InputWriter
                 return;
             }
 
-            Write(input, c);
+            Write(Input, c);
+            return;
         }
 
         if (_state == 6)
@@ -171,7 +181,8 @@ internal class InputWriter
                 return;
             }
 
-            Write(input, c);
+            Write(Input, c);
+            return;
         }
     }
 

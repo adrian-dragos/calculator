@@ -11,7 +11,7 @@ internal sealed class ExpressionNormalizerTest
     [DataRow("2(3+4)", "2*(3+4)")]
     [DataRow("(2+3)4", "(2+3)*4")]
     [DataRow("(2+3)(4+5)", "(2+3)*(4+5)")]
-    public void AlgebraCalculatorTestImplicitMultiplication(string expression, string expextedResult)
+    public void AlgebraCalculatorTestImplicitMultiplication(string expression, string expectedResult)
     {
         // Arrange
 
@@ -19,6 +19,24 @@ internal sealed class ExpressionNormalizerTest
         string result = ExpressionNormalizer.Normalize(expression);
 
         // Assert
-        Assert.AreEqual(expextedResult, result);
+        Assert.AreEqual(expectedResult, result);
+    }
+
+
+    [TestMethod]
+    [DataRow("1+(5)/", "1+(5)")]
+    [DataRow("(5)1-", "(5)*1")]
+    [DataRow("2(3+4)*******", "2*(3+4)")]
+    [DataRow("(2+3)4/-+", "(2+3)*4")]
+    [DataRow("(2+3)(4+5)----", "(2+3)*(4+5)")]
+    public void AlgebraCalculatorTestRemovalOfLastOperation(string expression, string expectedResult)
+    {
+        // Arrange
+
+        // Act
+        string result = ExpressionNormalizer.Normalize(expression);
+
+        // Assert
+        Assert.AreEqual(expectedResult, result);
     }
 }
