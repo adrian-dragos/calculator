@@ -11,12 +11,12 @@ internal static class AlgebraCalculator
             return 0;
         }
 
-        double result = Perform(expression);
+        double result = PerfromCalculation(expression);
 
         return result;
     }
 
-    private static double Perform(string expresssion)
+    private static double PerfromCalculation(string expresssion)
     {
         // find brackets and perform operations inside brackets
         for (int i = 0; i < expresssion.Length; i++)
@@ -27,8 +27,8 @@ internal static class AlgebraCalculator
                 {
                     if (expresssion[j] == '(')
                     {
-                        string temp = expresssion[(j + 1)..i];
-                        double result = Perform(temp);
+                        string expressionInsideRoundBrackets = expresssion[(j + 1)..i];
+                        double resultOfExpressionInsideRoundBrackets = PerfromCalculation(expressionInsideRoundBrackets);
 
                         string newInput = string.Empty;
                         if (j > 0)
@@ -36,7 +36,7 @@ internal static class AlgebraCalculator
                             newInput = expresssion[0..j];
                         }
 
-                        newInput += result;
+                        newInput += resultOfExpressionInsideRoundBrackets;
 
                         if (i + 1 < expresssion.Length)
                         {
@@ -48,7 +48,7 @@ internal static class AlgebraCalculator
                             return double.Parse(newInput);
                         }
 
-                        return Perform(newInput);
+                        return PerfromCalculation(newInput);
 
                     }
                 }
@@ -108,7 +108,7 @@ internal static class AlgebraCalculator
                     return double.Parse(newInput);
                 }
 
-                return Perform(newInput);
+                return PerfromCalculation(newInput);
             }
         }
 
@@ -161,7 +161,7 @@ internal static class AlgebraCalculator
                     return double.Parse(newInput);
                 }
 
-                return Perform(newInput);
+                return PerfromCalculation(newInput);
             }
         }
 
