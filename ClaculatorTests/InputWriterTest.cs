@@ -65,4 +65,31 @@ internal sealed class InputWriterTest
         // Assert
         Assert.AreEqual(expectedResult, actualResult);
     }
+
+
+    [TestMethod]
+    [DataRow("-1234)", "-1234")]
+    [DataRow("1+(", "1+(")]
+    [DataRow("1+())))", "1+(")]
+    [DataRow("1+(((())", "1+((((")]
+    [DataRow("(-1234)", "(-1234)")]
+    [DataRow("(5t)", "(5)")]
+    [DataRow("((-1234", "((-1234")]
+    [DataRow("(((((((---1234)", "(((((((-1234)")]
+    [DataRow("((1)+(1-3)+(2", "((1)+(1-3)+(2")]
+    public void AlgebraCalculatorBracketsTests(string input, string expectedResult)
+    {
+        // Arrange
+
+        // Act
+        foreach (char c in input)
+        {
+            _inputWritter.WriteIfAllowed(c);
+        }
+
+        string actualResult = _inputWritter.Input.ToString();
+
+        // Assert
+        Assert.AreEqual(expectedResult, actualResult);
+    }
 }

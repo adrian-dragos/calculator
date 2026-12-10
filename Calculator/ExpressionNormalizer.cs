@@ -13,7 +13,7 @@ internal static class ExpressionNormalizer
 
         expression = RemoveIfExpressionEndsInOperation(expression);
         expression = AddClosedRoundBracketsIfMissing(expression);
-        expression = NormalizeImplicitMultiplication(expression);
+        expression = AddImplicitMultiplication(expression);
 
         string result = expression;
         return result;
@@ -43,7 +43,7 @@ internal static class ExpressionNormalizer
         return result;
     }
 
-    private static string NormalizeImplicitMultiplication(string expression)
+    private static string AddImplicitMultiplication(string expression)
     {
         if (string.IsNullOrWhiteSpace(expression))
         {

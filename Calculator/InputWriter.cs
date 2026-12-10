@@ -74,9 +74,15 @@ internal class InputWriter
                 _state = 4;
                 _roundBrackets.Push('(');
             }
-            else if (c == ')' && _roundBrackets.Count() > 0)
+            else if (c == ')')
             {
+                if (_roundBrackets.Count() == 0)
+                {
+                    return;
+                }
+
                 _state = 3;
+                _roundBrackets.Pop();
             }
             else
             {
@@ -101,10 +107,49 @@ internal class InputWriter
             {
                 _state = 5;
             }
+            else if (c == '(')
+            {
+                _state = 4;
+                _roundBrackets.Push('(');
+            }
             else
             {
                 return;
             }
+            Write(Input, c);
+            return;
+        }
+
+        if (_state == 3)
+        {
+            if (c == ')')
+            {
+                _state = 3;
+
+                if (_roundBrackets.Count() == 0)
+                {
+                    return;
+                }
+                _roundBrackets.Pop();
+            }
+            else if (c == '(')
+            {
+                _state = 6;
+                _roundBrackets.Push('(');
+            }
+            else if ("+-/*".Contains(c))
+            {
+                _state = 2;
+            }
+            else if (c == '0')
+            {
+                _state = 5;
+            }
+            else if (c >= '1' && c <= '9')
+            {
+                _state = 1;
+            }
+
             Write(Input, c);
             return;
         }
@@ -120,9 +165,13 @@ internal class InputWriter
             {
                 _state = 5;
             }
-            else if (c >= '1' && c <= '9')
+            else if ((c >= '1' && c <= '9'))
             {
                 _state = 1;
+            }
+            else if ((c == '-'))
+            {
+                _state = 2;
             }
             else
             {
