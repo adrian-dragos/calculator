@@ -58,7 +58,8 @@ internal static class AlgebraCalculator
         // find multiplication or devision between 2 numbers
         for (int i = 0; i < expresssion.Length; i++)
         {
-            if (expresssion[i] == '*' || expresssion[i] == '/')
+            char operation = expresssion[i];
+            if (operation == '*' || operation == '/')
             {
                 if (CheckIfItIsInfity(expresssion[i - 1].ToString()) || CheckIfItIsInfity(expresssion[i + 1].ToString()))
                 {
@@ -94,7 +95,7 @@ internal static class AlgebraCalculator
                     newInput += expresssion[0..j];
                 }
 
-                double operationResult = PerformOperation(expresssion[i], leftOperand, rightOperand);
+                double operationResult = PerformOperation(operation, leftOperand, rightOperand);
                 newInput += operationResult;
 
                 if (k < expresssion.Length - 1)
@@ -114,7 +115,8 @@ internal static class AlgebraCalculator
         // find addition or deletion between two numbers
         for (int i = 0; i < expresssion.Length; i++)
         {
-            if (i != 0 && (expresssion[i] == '+' || expresssion[i] == '-'))
+            char operation = expresssion[i];
+            if (i != 0 && (operation == '+' || operation == '-'))
             {
                 if (CheckIfItIsInfity(expresssion[i - 1].ToString()) || CheckIfItIsInfity(expresssion[i + 1].ToString()))
                 {
@@ -129,7 +131,7 @@ internal static class AlgebraCalculator
                 double leftOperand = double.Parse(expresssion[j..i]);
 
                 int k = i + 1;
-                if (expresssion[i] == '-' || expresssion[i] == '+')
+                if (operation == '-' || operation == '+')
                 {
                     k++;
                 }
@@ -146,7 +148,7 @@ internal static class AlgebraCalculator
                     newInput += expresssion[0..j];
                 }
 
-                double operationResult = PerformOperation(expresssion[i], leftOperand, rightOperand);
+                double operationResult = PerformOperation(operation, leftOperand, rightOperand);
                 newInput += operationResult;
 
                 if (k < expresssion.Length - 1)
