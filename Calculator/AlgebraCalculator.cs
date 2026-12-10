@@ -41,27 +41,16 @@ internal static class AlgebraCalculator
 
                 int openingRoundBracketIndex = j;
                 string expressionInsideRoundBrackets = expression[(openingRoundBracketIndex + 1)..closingRoundBracketIndex];
+
                 double resultOfExpressionInsideRoundBrackets = PerformCalculation(expressionInsideRoundBrackets);
+                string rewrittenExpressionWIthPerformedOperation = RewriteExpressionWithOperationResult(expression, openingRoundBracketIndex, closingRoundBracketIndex, resultOfExpressionInsideRoundBrackets);
 
-                string expressionAfterOperation = string.Empty;
-                if (openingRoundBracketIndex > 0)
+                if (IsNumber(rewrittenExpressionWIthPerformedOperation))
                 {
-                    expressionAfterOperation = expression[0..openingRoundBracketIndex];
+                    return double.Parse(rewrittenExpressionWIthPerformedOperation);
                 }
 
-                expressionAfterOperation += resultOfExpressionInsideRoundBrackets;
-
-                if (closingRoundBracketIndex + 1 < expression.Length)
-                {
-                    expressionAfterOperation += expression[(closingRoundBracketIndex + 1)..];
-                }
-
-                if (IsNumber(expressionAfterOperation))
-                {
-                    return double.Parse(expressionAfterOperation);
-                }
-
-                return PerformCalculation(expressionAfterOperation);
+                return PerformCalculation(rewrittenExpressionWIthPerformedOperation);
             }
         }
 
@@ -101,17 +90,17 @@ internal static class AlgebraCalculator
             int rightOperandIndexEnd = j - 1;
             double rightOperand = double.Parse(expression[(operationIndex + 1)..(rightOperandIndexEnd + 1)]);
 
-            // expression after operation
-            double operationResult = PerformOperation(operation, leftOperand, rightOperand);
-            string expressionAfterOperation = UpdateExpressionWithOperationResult(expression, leftOperandStartIndex, rightOperandIndexEnd, operationResult);
 
-            // calculate new expression or return if we have an result
-            if (IsNumber(expressionAfterOperation))
+            double operationResult = PerformOperation(operation, leftOperand, rightOperand);
+            string rewrittenExpressionWIthPerformedOperation = RewriteExpressionWithOperationResult(expression, leftOperandStartIndex, rightOperandIndexEnd, operationResult);
+
+
+            if (IsNumber(rewrittenExpressionWIthPerformedOperation))
             {
-                return double.Parse(expressionAfterOperation);
+                return double.Parse(rewrittenExpressionWIthPerformedOperation);
             }
 
-            return PerformCalculation(expressionAfterOperation);
+            return PerformCalculation(rewrittenExpressionWIthPerformedOperation);
         }
 
         // 3. find addition or deletion between two numbers and performs the operation
@@ -146,14 +135,14 @@ internal static class AlgebraCalculator
 
             // expression after operation
             double operationResult = PerformOperation(operation, leftOperand, rightOperand);
-            string expressionAfterOperation = UpdateExpressionWithOperationResult(expression, leftOperandStartIndex, rightOperandEndIndex, operationResult);
+            string rewrittenExpressionWIthPerformedOperation = RewriteExpressionWithOperationResult(expression, leftOperandStartIndex, rightOperandEndIndex, operationResult);
 
-            if (IsNumber(expressionAfterOperation))
+            if (IsNumber(rewrittenExpressionWIthPerformedOperation))
             {
-                return double.Parse(expressionAfterOperation);
+                return double.Parse(rewrittenExpressionWIthPerformedOperation);
             }
 
-            return PerformCalculation(expressionAfterOperation);
+            return PerformCalculation(rewrittenExpressionWIthPerformedOperation);
         }
 
         if (!double.TryParse(expression, out double number))
@@ -164,7 +153,7 @@ internal static class AlgebraCalculator
         return number;
     }
 
-    private static string UpdateExpressionWithOperationResult(string expression, int leftOperandStartIndex, int rightOperandEndIndex, double operationResult)
+    private static string RewriteExpressionWithOperationResult(string expression, int leftOperandStartIndex, int rightOperandEndIndex, double operationResult)
     {
         string expressionAfterOperation = string.Empty;
 
