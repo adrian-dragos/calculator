@@ -11,7 +11,7 @@ ExpressionNormalizer.Normalize(input);
 Console.WriteLine();
 try
 {
-    double result = AlgebraCalculator.Calculate(input, true);
+    double result = AlgebraCalculator.Calculate(input);
     Console.WriteLine($"Result: {result}");
 }
 catch (Exception)

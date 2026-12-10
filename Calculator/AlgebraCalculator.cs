@@ -6,14 +6,14 @@ internal static class AlgebraCalculator
 {
     public static string TestInput = "1+(13+24-2)";
 
-    public static double Calculate(string input, bool test = false)
+    public static double Calculate(string expression)
     {
-        if (string.IsNullOrWhiteSpace(input))
+        if (string.IsNullOrWhiteSpace(expression))
         {
             return 0;
         }
 
-        double result = Perform(input);
+        double result = Perform(expression);
 
         return result;
     }
