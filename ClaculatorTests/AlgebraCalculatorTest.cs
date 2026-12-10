@@ -22,7 +22,7 @@ internal sealed class AlgebraCalculatorTest
 
 
     [TestMethod]
-    [DataRow("1+1", 2.0)]
+    [DataRow("2+1+1", 2.0)]
     [DataRow("1+50+9", 60.0)]
     [DataRow("1+5+5+1+1", 13.0)]
     [DataRow("100+5+5+1+1", 112.0)]
