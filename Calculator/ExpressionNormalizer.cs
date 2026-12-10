@@ -12,9 +12,29 @@ internal static class ExpressionNormalizer
         }
 
         expression = RemoveIfExpressionEndsInOperation(expression);
+        expression = AddClosedRoundBracketsIfMissing(expression);
         expression = NormalizeImplicitMultiplication(expression);
 
         string result = expression;
+        return result;
+    }
+
+    private static string AddClosedRoundBracketsIfMissing(string expression)
+    {
+        Stack<char> roundBrackets = new();
+        foreach (char c in expression)
+        {
+            if (c == '(') 
+            { 
+                roundBrackets.Push('('); 
+            }
+            else if (c ==  ')') 
+            { 
+                roundBrackets.Pop(); 
+            }
+        }
+
+        string result = expression + new string(')', roundBrackets.Count);
         return result;
     }
 
