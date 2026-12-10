@@ -16,9 +16,13 @@ internal static class AlgebraCalculator
         return result;
     }
 
+    // Order of operations:
+    // 1. Round brackets ()
+    // 2. Multiplication (*) and division (/)
+    // 3. Addition (+) and subtraction (-)
     private static double PerfromCalculation(string expresssion)
     {
-        // find brackets and perform operations inside brackets
+        // 1. find brackets and perform operations inside brackets
         for (int i = 0; i < expresssion.Length; i++)
         {
             if (expresssion[i] == ')')
@@ -55,7 +59,7 @@ internal static class AlgebraCalculator
             }
         }
 
-        // find multiplication or devision between 2 numbers
+        // find multiplication or devision between 2 numbers and perfroms the operation
         for (int i = 0; i < expresssion.Length; i++)
         {
             char operation = expresssion[i];
@@ -112,7 +116,7 @@ internal static class AlgebraCalculator
             }
         }
 
-        // find addition or deletion between two numbers
+        // find addition or deletion between two numbers and perfroms the operation
         for (int i = 0; i < expresssion.Length; i++)
         {
             char operation = expresssion[i];
