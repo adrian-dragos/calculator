@@ -86,15 +86,7 @@ internal static class AlgebraCalculator
 
                 double opperand2 = double.Parse(expresssion[(i + 1)..(k + 1)]);
 
-                double operationResult = 0;
-                if (expresssion[i] == '*')
-                {
-                    operationResult = opperand1 * opperand2;
-                }
-                else
-                {
-                    operationResult = opperand1 / opperand2;
-                }
+                double operationResult = PerformOperation(expresssion[i], opperand1, opperand2);
 
                 string newInput = string.Empty;
 
@@ -146,15 +138,7 @@ internal static class AlgebraCalculator
 
                 double opperand2 = double.Parse(expresssion[(i + 1)..(k + 1)]);
 
-                double operationResult = 0;
-                if (expresssion[i] == '+')
-                {
-                    operationResult = opperand1 + opperand2;
-                }
-                else
-                {
-                    operationResult = opperand1 - opperand2;
-                }
+                double operationResult = PerformOperation(expresssion[i], opperand1, opperand2) ;
 
                 string newInput = string.Empty;
 
@@ -212,4 +196,14 @@ internal static class AlgebraCalculator
 
         return false;
     }
+
+    private static double PerformOperation(char operation, double operand1, double operand2)
+        => operation switch
+        {
+            '+' => operand1 + operand2,
+            '-' => operand1 - operand2,
+            '*' => operand1 * operand2,
+            '/' => operand1 / operand2,
+            _ => throw new ArgumentException("Invalid operation!")
+        };
 }
