@@ -62,7 +62,6 @@ internal sealed class AlgebraCalculatorTest
     [DataRow("-87654-1234-567-89", -89544.0)]
     [DataRow("-98765-432-10-8-3", -99218.0)]
     [DataRow("-54321-12345-6789-234-56", -73745.0)]
-
     public void AlgebraCalculatorOnlySubtractionTest(string input, double expectedResult)
     {
         // Arrange
