@@ -2,7 +2,7 @@
 using static System.Math;
 
 
-namespace ClaculatorTests;
+namespace CalculatorTest;
 
 [TestClass]
 internal sealed class AlgebraCalculatorTest
@@ -26,7 +26,7 @@ internal sealed class AlgebraCalculatorTest
     [DataRow("1+50+9", 60.0)]
     [DataRow("1+5+5+1+1", 13.0)]
     [DataRow("100+5+5+1+1", 112.0)]
-    public void AlgebraCalcualtorOnlyAdditionsTest(string input, double expectedResult)
+    public void AlgebraCalculatorOnlyAdditionsTest(string input, double expectedResult)
     {
         // Arrange
 

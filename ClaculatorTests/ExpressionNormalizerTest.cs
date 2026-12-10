@@ -1,6 +1,6 @@
 ﻿using Calculator;
 
-namespace ClaculatorTests;
+namespace CalculatorTest;
 
 [TestClass]
 internal sealed class ExpressionNormalizerTest

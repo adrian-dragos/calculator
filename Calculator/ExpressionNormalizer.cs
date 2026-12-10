@@ -11,12 +11,12 @@ internal static class ExpressionNormalizer
             return expression;
         }
 
-        string result = NormalizeImplciitRounding(expression);
+        string result = NormalizeImplicitMultiplication(expression);
 
         return result;
     }
 
-    private static string NormalizeImplciitRounding(string expression)
+    private static string NormalizeImplicitMultiplication(string expression)
     {
         StringBuilder sb = new();
         sb.Append(expression[0]);
@@ -38,9 +38,9 @@ internal static class ExpressionNormalizer
     private static bool IsImplicitMultiplication(char firstChar, char secondChar) 
         => IsDigitFollowedByOpenedRoundBracket(firstChar, secondChar) 
         || IsClosedRoundBracketFollowedByDigit(firstChar, secondChar) 
-        || IsClosedRoundBraketFollowedByOpenedRoundBraket(firstChar, secondChar);
+        || IsClosedRoundBracketFollowedByOpenedRoundBracket(firstChar, secondChar);
 
-    private static bool IsClosedRoundBraketFollowedByOpenedRoundBraket(char firstChar, char secondChar) => firstChar == ')' && secondChar == '(';
+    private static bool IsClosedRoundBracketFollowedByOpenedRoundBracket(char firstChar, char secondChar) => firstChar == ')' && secondChar == '(';
 
     private static bool IsClosedRoundBracketFollowedByDigit(char firstChar, char secondChar) => firstChar == ')' && char.IsDigit(secondChar);
 
