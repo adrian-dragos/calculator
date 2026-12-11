@@ -62,21 +62,11 @@ internal static class AlgebraCalculator
             }
 
             int operationIndex = i;
+            (int leftOperand, int leftOperandStartIndex) = GetLeftOperandFromExpression(expression, operationIndex);
 
-            // get left operand 
-            int j;
-            for (j = operationIndex - 1; j >= 0 && char.IsDigit(expression[j]); j--) { }
-
-            if (j == 0 && expression[j] == '-')
-            {
-                j--;
-            }
-
-            int leftOperandStartIndex = j + 1;
-            int leftOperand = int.Parse(expression[leftOperandStartIndex..operationIndex]);
 
             // get right operand
-            j = operationIndex + 1;
+            int j = operationIndex + 1;
             if (expression[j] == '-')
             {
                 j++;
@@ -106,16 +96,10 @@ internal static class AlgebraCalculator
                 continue;
             }
             int operationIndex = i;
-
-            // get left operand 
-            int j;
-            for (j = operationIndex - 1; j >= 0 && (char.IsDigit(expression[j]) || expression[j] == '-'); j--) { }
-
-            int leftOperandStartIndex = j + 1;
-            int leftOperand = int.Parse(expression[leftOperandStartIndex..operationIndex]);
+            (int leftOperand, int leftOperandStartIndex) = GetLeftOperandFromExpression(expression, operationIndex);
 
             // get right operand
-            j = operationIndex + 1;
+            int j = operationIndex + 1;
             if (operation == '-' || operation == '+')
             {
                 j++;
@@ -142,6 +126,22 @@ internal static class AlgebraCalculator
         }
 
         return number;
+    }
+
+    private static (int leftOperand, int leftOperandStartIndex) GetLeftOperandFromExpression(string expression, int operationIndex)
+    {
+        int i;
+        for (i = operationIndex - 1; i >= 0 && char.IsDigit(expression[i]); i--) { }
+
+        if (i == 0 && expression[i] == '-')
+        {
+            i--;
+        }
+
+        int leftOperandStartIndex = i + 1;
+        int leftOperand = int.Parse(expression[leftOperandStartIndex..operationIndex]);
+
+        return (leftOperand, leftOperandStartIndex);
     }
 
     private static string RewriteExpressionWithOperationResult(string expression, int leftOperandStartIndex, int rightOperandEndIndex, int operationResult)
