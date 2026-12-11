@@ -50,7 +50,7 @@ internal static class AlgebraCalculator
                     return PerformCalculation(rewrittenExpressionWithPerformedOperation);
                 }
 
-                double result =  double.Parse(rewrittenExpressionWithPerformedOperation);
+                double result = double.Parse(rewrittenExpressionWithPerformedOperation);
                 return result;
             }
         }
@@ -156,23 +156,7 @@ internal static class AlgebraCalculator
     }
 
     private static string RewriteExpressionWithOperationResult(string expression, int leftOperandStartIndex, int rightOperandEndIndex, double operationResult)
-    {
-        string expressionAfterOperation = string.Empty;
-
-        if (leftOperandStartIndex > 0)
-        {
-            expressionAfterOperation += expression[0..leftOperandStartIndex];
-        }
-
-        expressionAfterOperation += operationResult;
-
-        if (rightOperandEndIndex < expression.Length - 1)
-        {
-            expressionAfterOperation += expression[(rightOperandEndIndex + 1)..];
-        }
-
-        return expressionAfterOperation;
-    }
+         => expression[..leftOperandStartIndex] + operationResult + expression[(rightOperandEndIndex + 1)..];
 
     private static void ThrowIfLeftOrRightOperandIsInfinity(char leftOperand, string rightExpression)
     {
