@@ -55,6 +55,7 @@ internal sealed class InputWriter
             {
                 return;
             }
+
             Write(_inputSb, c);
             return;
         }
@@ -88,6 +89,7 @@ internal sealed class InputWriter
             {
                 return;
             }
+
             Write(_inputSb, c);
             return;
         }
@@ -116,6 +118,7 @@ internal sealed class InputWriter
             {
                 return;
             }
+
             Write(_inputSb, c);
             return;
         }
@@ -181,6 +184,7 @@ internal sealed class InputWriter
             {
                 return;
             }
+
             Write(_inputSb, c);
             return;
         }
