@@ -6,15 +6,19 @@ while (true)
 
     string? input = Console.ReadLine();
 
-    if (!string.IsNullOrWhiteSpace(input) && input[0] == 'q')
+    if (string.IsNullOrWhiteSpace(input))
+    {
+        continue;
+    }
+
+    if (input[0] == 'q')
     {
         break;
     }
 
-
-    Console.WriteLine();
     try
     {
+        ExpressionValidator.Validate(input);
         double result = AlgebraCalculator.Calculate(input);
         Console.WriteLine($"Result: {result}");
     }
