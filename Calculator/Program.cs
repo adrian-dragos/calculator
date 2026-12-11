@@ -6,13 +6,22 @@ while (true)
 
     string? input = Console.ReadLine();
 
-    if (!string.IsNullOrWhiteSpace(input) && input[0] == 'q')
+    if (string.IsNullOrWhiteSpace(input))
+    {
+        continue;
+    }
+
+    if (input[0] == 'q')
     {
         break;
     }
 
+    if (!ExpressionValidator.Validate(input))
+    {
+        Console.WriteLine($"Invalid expression!");
+    }
+    
 
-    Console.WriteLine();
     try
     {
         double result = AlgebraCalculator.Calculate(input);
@@ -23,3 +32,4 @@ while (true)
         Console.WriteLine($"Result: Error");
     }
 }
+
