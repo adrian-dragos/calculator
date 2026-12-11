@@ -56,7 +56,7 @@ internal sealed class InputWriter
                 return;
             }
 
-            Write(_inputSb, c);
+            Write(c);
             return;
         }
 
@@ -90,7 +90,7 @@ internal sealed class InputWriter
                 return;
             }
 
-            Write(_inputSb, c);
+            Write(c);
             return;
         }
 
@@ -99,7 +99,7 @@ internal sealed class InputWriter
             if ("+-/*".Contains(c))
             {
                 _state = 2;
-                Backspace(_inputSb);
+                Backspace();
             }
             else if (c >= '1' && c <= '9')
             {
@@ -119,7 +119,7 @@ internal sealed class InputWriter
                 return;
             }
 
-            Write(_inputSb, c);
+            Write(c);
             return;
         }
 
@@ -157,7 +157,7 @@ internal sealed class InputWriter
                 return;
             }
 
-            Write(_inputSb, c);
+            Write(c);
             return;
         }
 
@@ -172,11 +172,11 @@ internal sealed class InputWriter
             {
                 _state = 5;
             }
-            else if ((c >= '1' && c <= '9'))
+            else if (c >= '1' && c <= '9')
             {
                 _state = 1;
             }
-            else if ((c == '-'))
+            else if (c == '-')
             {
                 _state = 2;
             }
@@ -185,7 +185,7 @@ internal sealed class InputWriter
                 return;
             }
 
-            Write(_inputSb, c);
+            Write(c);
             return;
         }
 
@@ -194,13 +194,13 @@ internal sealed class InputWriter
             if (c == '0')
             {
                 _state = 5;
-                Backspace(_inputSb);
+                Backspace();
             }
             else if (c >= '1' && c <= '9')
             {
                 if (_inputSb.Length >= 1 && _inputSb[^1] == '0')
                 {
-                    Backspace(_inputSb);
+                    Backspace();
                 }
                 _state = 1;
             }
@@ -218,7 +218,7 @@ internal sealed class InputWriter
                 return;
             }
 
-            Write(_inputSb, c);
+            Write(c);
             return;
         }
 
@@ -242,25 +242,25 @@ internal sealed class InputWriter
                 return;
             }
 
-            Write(_inputSb, c);
+            Write(c);
             return;
         }
     }
 
-    private static void Write(StringBuilder input, char c)
+    private void Write(char c)
     {
-        input.Append(c);
+        _inputSb.Append(c);
         Console.Write(c);
     }
 
-    private void Backspace(StringBuilder input)
+    private void Backspace()
     {
-        if (input.Length <= 0)
+        if (_inputSb.Length <= 0)
         {
             return;
         }
 
-        input.Length--;
+        _inputSb.Length--;
         Console.Write("\b \b");
     }
 }
