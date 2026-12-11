@@ -63,18 +63,7 @@ internal static class AlgebraCalculator
 
             int operationIndex = i;
             (int leftOperand, int leftOperandStartIndex) = GetLeftOperandFromExpression(expression, operationIndex);
-
-
-            // get right operand
-            int j = operationIndex + 1;
-            if (expression[j] == '-')
-            {
-                j++;
-            }
-            for (; j < expression.Length && char.IsDigit(expression[j]); j++) { }
-
-            int rightOperandIndexEnd = j - 1;
-            int rightOperand = int.Parse(expression[(operationIndex + 1)..(rightOperandIndexEnd + 1)]);
+            (int rightOperand, int rightOperandIndexEnd) = GetRightOperandFromExpression(expression, operationIndex);
 
             int operationResult = PerformOperation(operation, leftOperand, rightOperand);
             string rewrittenExpressionWithPerformedOperation = RewriteExpressionWithOperationResult(expression, leftOperandStartIndex, rightOperandIndexEnd, operationResult);
@@ -95,19 +84,10 @@ internal static class AlgebraCalculator
             {
                 continue;
             }
+
             int operationIndex = i;
             (int leftOperand, int leftOperandStartIndex) = GetLeftOperandFromExpression(expression, operationIndex);
-
-            // get right operand
-            int j = operationIndex + 1;
-            if (operation == '-' || operation == '+')
-            {
-                j++;
-            }
-            for (; j < expression.Length && char.IsDigit(expression[j]); j++) { }
-
-            int rightOperandIndexEnd = j - 1;
-            int rightOperand = int.Parse(expression[(operationIndex + 1)..(rightOperandIndexEnd + 1)]);
+            (int rightOperand, int rightOperandIndexEnd) = GetRightOperandFromExpression(expression, operationIndex);
 
             int operationResult = PerformOperation(operation, leftOperand, rightOperand);
             string rewrittenExpressionWithPerformedOperation = RewriteExpressionWithOperationResult(expression, leftOperandStartIndex, rightOperandIndexEnd, operationResult);
@@ -142,6 +122,25 @@ internal static class AlgebraCalculator
         int leftOperand = int.Parse(expression[leftOperandStartIndex..operationIndex]);
 
         return (leftOperand, leftOperandStartIndex);
+    }
+
+    private static (int rightOperand, int rightOperandEndIndex) GetRightOperandFromExpression(string expression, int operationIndex)
+    {
+        int i = operationIndex + 1;
+
+        if (expression[i] == '-')
+        {
+            i++;
+        }
+
+        for (; i < expression.Length && char.IsDigit(expression[i]); i++)
+        {
+        }
+
+        int rightOperandEndIndex = i - 1;
+        int rightOperand = int.Parse(expression[(operationIndex + 1)..(rightOperandEndIndex + 1)]);
+
+        return (rightOperand, rightOperandEndIndex);
     }
 
     private static string RewriteExpressionWithOperationResult(string expression, int leftOperandStartIndex, int rightOperandEndIndex, int operationResult)
