@@ -76,7 +76,7 @@ internal sealed class InputWriter
             }
             else if (c == ')')
             {
-                if (_roundBrackets.Count() == 0)
+                if (_roundBrackets.Count == 0)
                 {
                     return;
                 }
@@ -126,7 +126,7 @@ internal sealed class InputWriter
             {
                 _state = 3;
 
-                if (_roundBrackets.Count() == 0)
+                if (_roundBrackets.Count == 0)
                 {
                     return;
                 }
