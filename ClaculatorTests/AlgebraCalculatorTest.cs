@@ -178,8 +178,8 @@ internal sealed class AlgebraCalculatorTest
     [DataRow("(10+5)*(8-3)/(2+3)", 15)]
     [DataRow("200/(5*(2+3))+4*(6-2)", 24)]
     [DataRow("(20+10)/(3+2)+5*(8-4)-6", 20)]
-    [DataRow("-(-3)", -3)]
-    [DataRow("-(-8+5)", -3)]
+    [DataRow("-(-3)", 3)]
+    [DataRow("-(-8+5)", 3)]
     public void AlgebraCalculatorRoundBracketsSimpleTests(string input, double expectedResult)
     {
         // Arrange

@@ -61,9 +61,8 @@ internal static class AlgebraCalculator
                 continue;
             }
 
-            int operationIndex = i;
-            (int leftOperand, int leftOperandStartIndex) = GetLeftOperandFromExpression(expression, operationIndex);
-            (int rightOperand, int rightOperandIndexEnd) = GetRightOperandFromExpression(expression, operationIndex);
+            (int leftOperand, int leftOperandStartIndex) = GetLeftOperandFromExpression(expression, i);
+            (int rightOperand, int rightOperandIndexEnd) = GetRightOperandFromExpression(expression, i);
 
             int operationResult = PerformOperation(operation, leftOperand, rightOperand);
             string rewrittenExpressionWithPerformedOperation = RewriteExpressionWithOperationResult(expression, leftOperandStartIndex, rightOperandIndexEnd, operationResult);
@@ -85,9 +84,13 @@ internal static class AlgebraCalculator
                 continue;
             }
 
-            int operationIndex = i;
-            (int leftOperand, int leftOperandStartIndex) = GetLeftOperandFromExpression(expression, operationIndex);
-            (int rightOperand, int rightOperandIndexEnd) = GetRightOperandFromExpression(expression, operationIndex);
+            if (expression[0] == '-' && expression[1] == '-')
+            {
+                return int.Parse(expression[2..]);
+            }
+
+            (int leftOperand, int leftOperandStartIndex) = GetLeftOperandFromExpression(expression, i);
+            (int rightOperand, int rightOperandIndexEnd) = GetRightOperandFromExpression(expression, i);
 
             int operationResult = PerformOperation(operation, leftOperand, rightOperand);
             string rewrittenExpressionWithPerformedOperation = RewriteExpressionWithOperationResult(expression, leftOperandStartIndex, rightOperandIndexEnd, operationResult);
@@ -110,8 +113,12 @@ internal static class AlgebraCalculator
 
     private static (int leftOperand, int leftOperandStartIndex) GetLeftOperandFromExpression(string expression, int operationIndex)
     {
-        int i;
-        for (i = operationIndex - 1; i >= 0 && char.IsDigit(expression[i]); i--) { }
+        int i = operationIndex - 1;
+
+        while (i >= 0 && char.IsDigit(expression[i]))
+        {
+            i--;
+        }
 
         if (i == 0 && expression[i] == '-')
         {
@@ -133,8 +140,9 @@ internal static class AlgebraCalculator
             i++;
         }
 
-        for (; i < expression.Length && char.IsDigit(expression[i]); i++)
+        while (i < expression.Length && char.IsDigit(expression[i]))
         {
+            i++;
         }
 
         int rightOperandEndIndex = i - 1;
