@@ -256,7 +256,6 @@ internal class InputWriter
             return;
         }
 
-
         input.Length--;
         Console.Write("\b \b");
     }

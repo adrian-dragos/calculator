@@ -10,7 +10,6 @@ while (true)
 
     string normalizedInput = ExpressionNormalizer.Normalize(input);
 
-
     Console.WriteLine();
     try
     {
