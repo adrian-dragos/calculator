@@ -4,7 +4,6 @@ while (true)
 {
     Console.Write("Enter calculation: ");
 
-    InputWriter reader = new();
     string? input = Console.ReadLine();
 
     if (!string.IsNullOrWhiteSpace(input) && input[0] == 'q')
