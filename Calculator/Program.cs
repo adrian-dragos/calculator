@@ -19,7 +19,7 @@ while (true)
     ExpressionValidator expressionValidator = new();
     if (!expressionValidator.Validate(input))
     {
-        Console.WriteLine($"Error!");
+        Console.WriteLine($"Invalid input. Please write a valid expression!");
     }
 
     try
