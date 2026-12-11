@@ -45,7 +45,7 @@ internal static class AlgebraCalculator
                 double resultOfExpressionInsideRoundBrackets = PerformCalculation(expressionInsideRoundBrackets);
                 string rewrittenExpressionWithPerformedOperation = RewriteExpressionWithOperationResult(expression, openingRoundBracketIndex, closingRoundBracketIndex, resultOfExpressionInsideRoundBrackets);
 
-                if (!IsNumber(rewrittenExpressionWithPerformedOperation))
+                if (!IsExpressionANumber(rewrittenExpressionWithPerformedOperation))
                 {
                     return PerformCalculation(rewrittenExpressionWithPerformedOperation);
                 }
@@ -95,7 +95,7 @@ internal static class AlgebraCalculator
             double operationResult = PerformOperation(operation, leftOperand, rightOperand);
             string rewrittenExpressionWithPerformedOperation = RewriteExpressionWithOperationResult(expression, leftOperandStartIndex, rightOperandIndexEnd, operationResult);
 
-            if (!IsNumber(rewrittenExpressionWithPerformedOperation))
+            if (!IsExpressionANumber(rewrittenExpressionWithPerformedOperation))
             {
                 return PerformCalculation(rewrittenExpressionWithPerformedOperation);
             }
@@ -138,7 +138,7 @@ internal static class AlgebraCalculator
             double operationResult = PerformOperation(operation, leftOperand, rightOperand);
             string rewrittenExpressionWithPerformedOperation = RewriteExpressionWithOperationResult(expression, leftOperandStartIndex, rightOperandEndIndex, operationResult);
 
-            if (!IsNumber(rewrittenExpressionWithPerformedOperation))
+            if (!IsExpressionANumber(rewrittenExpressionWithPerformedOperation))
             {
                 return PerformCalculation(rewrittenExpressionWithPerformedOperation);
             }
@@ -188,15 +188,15 @@ internal static class AlgebraCalculator
         return;
     }
 
-    private static bool IsNumber(string s)
+    private static bool IsExpressionANumber(string number)
     {
-        bool hasDecimalStructure = Regex.IsMatch(s, @"^-?\d+(\.\d+)?$");
+        bool hasDecimalStructure = Regex.IsMatch(number, @"^-?\d+(\.\d+)?$");
         if (hasDecimalStructure)
         {
             return true;
         }
 
-        if (CheckIfItIsInfinity(s))
+        if (CheckIfItIsInfinity(number))
         {
             return true;
         }
