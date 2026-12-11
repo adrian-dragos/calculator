@@ -16,9 +16,10 @@ while (true)
         break;
     }
 
-    if (!ExpressionValidator.Validate(input))
+    ExpressionValidator expressionValidator = new();
+    if (!expressionValidator.Validate(input))
     {
-        Console.WriteLine($"Invalid expression!");
+        Console.WriteLine($"Error!");
     }
 
     try

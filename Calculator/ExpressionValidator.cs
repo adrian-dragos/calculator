@@ -1,167 +1,98 @@
-﻿using System.Text;
-
-namespace Calculator;
+﻿namespace Calculator;
 
 internal class ExpressionValidator
 {
-    public string Input => _inputSb.ToString();
-    private readonly StringBuilder _inputSb = new();
+    private const string AllowedOperations = "+-/*";
     private readonly Stack<char> _roundBrackets = new();
-    private State _state = 0;
-
 
     public bool Validate(string input)
     {
-        foreach (char c in input) 
+        if (string.IsNullOrEmpty(input))
         {
-            if (!Validate(c))
+            return true;
+        }
+
+        if (IsLastOrFirstCharacterAnOperationSymbol(input))
+        {
+            return false;
+        }
+
+        for (int i = 1; i < input.Length; i++)
+        {
+            if (!IsValidTransition(input[i - 1], input[i]))
             {
                 return false;
             }
+        }
+
+        for (int i = 0; i < input.Length; i++)
+        {
+            if (IsCharOpeningRoundBracket(input[i]))
+            {
+                _roundBrackets.Push('(');
+            }
+
+            if (IsCharClosingRoundBracket(input[i]))
+            {
+                if (_roundBrackets.Count == 0)
+                {
+                    return false;
+                }
+                _roundBrackets.Pop();
+            }
+        }
+
+        if (_roundBrackets.Count != 0)
+        {
+            return false;
         }
 
         return true;
     }
 
-    private bool Validate(char c)
+
+    private static bool IsValidTransition(char previous, char current)
     {
-        if (_state == State.S0)
+        if (IsCharAllowedOperation(previous))
         {
-            if (char.IsDigit(c))
-            {
-                _state = State.S1;
-            }
-            else if (c >= '-')
-            {
-                _state = State.S5;
-            }
-            else if (c == '(')
-            {
-                _state = State.S4;
-                _roundBrackets.Push('(');
-            }
-            else
-            {
-                return false;
-            }
-
-            return true;
+            bool result = char.IsDigit(current) || IsCharOpeningRoundBracket(current);
+            return result;
         }
 
-        if (_state == State.S1)
+        if (char.IsDigit(previous))
         {
-            if (c >= '0' && c <= '9')
-            {
-                _state = State.S1;
-            }
-            else if ("+-/*".Contains(c))
-            {
-                _state = State.S2;
-            }
-            else if (c == ')')
-            {
-                if (_roundBrackets.Count == 0)
-                {
-                    return false;
-                }
+            bool result = char.IsDigit(current)
+                || IsCharAllowedOperation(current)
+                || IsCharClosingRoundBracket(current);
 
-                _state = State.S3;
-                _roundBrackets.Pop();
-            }
-            else
-            {
-                return false;
-            }
-
-            return true;
+            return result;
         }
 
-        if (_state == State.S2)
+        if (IsCharOpeningRoundBracket(previous))
         {
-            if (char.IsDigit(c))
-            {
-                _state = State.S1;
-            }
-            else if (c == '(')
-            {
-                _state = State.S4;
-                _roundBrackets.Push('(');
-            }
-            else
-            {
-                return false;
-            }
+            bool result = IsCharOpeningRoundBracket(current)
+                || char.IsDigit(current)
+                || current == '-';
 
-            return true;
+            return result;
         }
 
-        if (_state == State.S3)
+        if (IsCharClosingRoundBracket(previous))
         {
-            if (c == ')')
-            {
-                _state = State.S3;
+            bool result = IsCharAllowedOperation(current)
+                || IsCharClosingRoundBracket(current);
 
-                if (_roundBrackets.Count == 0)
-                {
-                    return false;
-                }
-                _roundBrackets.Pop();
-            }
-            else if ("+-/*".Contains(c))
-            {
-                _state = State.S2;
-            }
-            else
-            {
-                return false;
-            }
-
-            return true; ;
-        }
-
-        if (_state == State.S4)
-        {
-            if (c == '(')
-            {
-                _state = State.S4;
-                _roundBrackets.Push('(');
-            }
-            else if (char.IsDigit(c))
-            {
-                _state = State.S1;
-            }
-            else if (c == '-')
-            {
-                _state = State.S2;
-            }
-            else
-            {
-                return false;
-            }
-
-            return true;
-        }
-
-        if (_state == State.S5)
-        {
-            if (c == '(')
-            {
-                _state = State.S4;
-                _roundBrackets.Push('(');
-            }
-            else if (char.IsDigit(c))
-            {
-                _state = State.S1;
-            }
-            else
-            {
-                return false;
-            }
-
-            return true;
+            return result;
         }
 
         return false;
     }
+
+    private static bool IsCharOpeningRoundBracket(char c) => c == '(';
+    private static bool IsCharClosingRoundBracket(char current) => current == ')';
+    private static bool IsCharAllowedOperation(char c) => AllowedOperations.Contains(c);
+    private static bool IsLastOrFirstCharacterAnOperationSymbol(string input) 
+        => input[0] == '/' || input[0] == '*' || AllowedOperations.Contains(input[^1]);
+
 }
 
