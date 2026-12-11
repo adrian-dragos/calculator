@@ -4,8 +4,9 @@ using System.Text;
 
 internal class InputWriter
 {
+    public string Input => _inputSb.ToString();
+    private readonly StringBuilder _inputSb = new();
     private readonly Stack<char> _roundBrackets = new();
-    public readonly StringBuilder Input = new();
 
     private short _state = 0;
 
@@ -24,7 +25,7 @@ internal class InputWriter
             WriteIfAllowed(key.KeyChar);
         }
 
-        string result = Input.ToString();
+        string result = _inputSb.ToString();
 
         return result;
     }
@@ -55,7 +56,7 @@ internal class InputWriter
             {
                 return;
             }
-            Write(Input, c);
+            Write(_inputSb, c);
             return;
         }
 
@@ -88,7 +89,7 @@ internal class InputWriter
             {
                 return;
             }
-            Write(Input, c);
+            Write(_inputSb, c);
             return;
         }
 
@@ -97,7 +98,7 @@ internal class InputWriter
             if ("+-/*".Contains(c))
             {
                 _state = 2;
-                Backspace(Input);
+                Backspace(_inputSb);
             }
             else if (c >= '1' && c <= '9')
             {
@@ -116,7 +117,7 @@ internal class InputWriter
             {
                 return;
             }
-            Write(Input, c);
+            Write(_inputSb, c);
             return;
         }
 
@@ -154,7 +155,7 @@ internal class InputWriter
                 return;
             }
 
-            Write(Input, c);
+            Write(_inputSb, c);
             return;
         }
 
@@ -181,7 +182,7 @@ internal class InputWriter
             {
                 return;
             }
-            Write(Input, c);
+            Write(_inputSb, c);
             return;
         }
 
@@ -190,13 +191,13 @@ internal class InputWriter
             if (c == '0')
             {
                 _state = 5;
-                Backspace(Input);
+                Backspace(_inputSb);
             }
             else if (c >= '1' && c <= '9')
             {
-                if (Input.Length >= 1 && Input[^1] == '0')
+                if (_inputSb.Length >= 1 && _inputSb[^1] == '0')
                 {
-                    Backspace(Input);
+                    Backspace(_inputSb);
                 }
                 _state = 1;
             }
@@ -214,7 +215,7 @@ internal class InputWriter
                 return;
             }
 
-            Write(Input, c);
+            Write(_inputSb, c);
             return;
         }
 
@@ -238,7 +239,7 @@ internal class InputWriter
                 return;
             }
 
-            Write(Input, c);
+            Write(_inputSb, c);
             return;
         }
     }

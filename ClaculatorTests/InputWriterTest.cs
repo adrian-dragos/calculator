@@ -34,7 +34,7 @@ internal sealed class InputWriterTest
             _inputWritter.WriteIfAllowed(c);
         }
 
-        string actualResult = _inputWritter.Input.ToString();
+        string actualResult = _inputWritter.Input;
 
         // Assert
         Assert.AreEqual(expectedResult, actualResult);
@@ -60,7 +60,7 @@ internal sealed class InputWriterTest
             _inputWritter.WriteIfAllowed(c);
         }
 
-        string actualResult = _inputWritter.Input.ToString();
+        string actualResult = _inputWritter.Input;
 
         // Assert
         Assert.AreEqual(expectedResult, actualResult);
@@ -87,7 +87,7 @@ internal sealed class InputWriterTest
             _inputWritter.WriteIfAllowed(c);
         }
 
-        string actualResult = _inputWritter.Input.ToString();
+        string actualResult = _inputWritter.Input;
 
         // Assert
         Assert.AreEqual(expectedResult, actualResult);
