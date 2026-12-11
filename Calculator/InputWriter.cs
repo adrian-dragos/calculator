@@ -2,12 +2,11 @@
 
 using System.Text;
 
-internal class InputWriter
+internal sealed class InputWriter
 {
     public string Input => _inputSb.ToString();
     private readonly StringBuilder _inputSb = new();
     private readonly Stack<char> _roundBrackets = new();
-
     private short _state = 0;
 
     public string Write()
