@@ -8,12 +8,10 @@ while (true)
     string input = reader.Write();
 
 
-    string normalizedInput = ExpressionNormalizer.Normalize(input);
-
     Console.WriteLine();
     try
     {
-        double result = AlgebraCalculator.Calculate(normalizedInput);
+        double result = AlgebraCalculator.Calculate(input);
         Console.WriteLine($"Result: {result}");
     }
     catch (Exception)
