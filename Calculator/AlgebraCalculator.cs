@@ -122,12 +122,11 @@ internal static class AlgebraCalculator
             }
             for (; j < expression.Length && char.IsDigit(expression[j]); j++) { }
 
-            int rightOperandEndIndex = j - 1;
-            int rightOperand = int.Parse(expression[(operationIndex + 1)..(rightOperandEndIndex + 1)]);
+            int rightOperandIndexEnd = j - 1;
+            int rightOperand = int.Parse(expression[(operationIndex + 1)..(rightOperandIndexEnd + 1)]);
 
-            // expression after operation
             int operationResult = PerformOperation(operation, leftOperand, rightOperand);
-            string rewrittenExpressionWithPerformedOperation = RewriteExpressionWithOperationResult(expression, leftOperandStartIndex, rightOperandEndIndex, operationResult);
+            string rewrittenExpressionWithPerformedOperation = RewriteExpressionWithOperationResult(expression, leftOperandStartIndex, rightOperandIndexEnd, operationResult);
 
             if (!int.TryParse(rewrittenExpressionWithPerformedOperation, out int result))
             {
